@@ -1,13 +1,46 @@
-# Guía de contribución
+# Cómo trabajamos
 
-Gracias por colaborar en **Poke-Guaytambo**. Para evitar conflictos (sobre todo con archivos de escena de Godot), todo el equipo sigue estas reglas.
+Antes de empezar lee esto. Qué hay que construir está en [docs/DISENO.md](docs/DISENO.md).
+
+## Ver lo que te toca
+
+Abre el [tablero](https://github.com/orgs/Poke-Guaytambo/projects/1), pestaña **Mis tareas**.
+
+- **Listo:** te toca esta semana. Empieza por aquí.
+- **En curso:** lo estás haciendo (máximo 2 a la vez).
+- **En revisión:** ya abriste el pull request.
+- **Backlog:** es tuyo, pero de una semana siguiente.
+
+Cada tarea dice qué hacer, qué archivos tocar, cómo probarlo y cómo llamar la rama y el pull request. Si necesitas saber algo del juego (un personaje, un ítem, una clase), está en [docs/DISENO.md](docs/DISENO.md).
+
+## Flujo de cada tarea
+
+1. Mueve la tarjeta a **En curso**.
+2. `git switch develop` y luego `git pull`.
+3. `git switch -c <rama que dice la tarea>`.
+4. Haz los cambios y pruébalos en Godot.
+5. `git add`, `git commit -m "feat(zona): qué hiciste"` y `git push -u origin <tu rama>`.
+6. Abre el pull request hacia `develop` con `Closes #número` y mueve la tarjeta a **En revisión**.
+7. Pide revisión a un compañero. Con 1 aprobación, **Squash and merge**. La tarea se cierra y pasa sola a **Hecho**.
+
+## Arte
+
+- **Programadores:** las tareas `art:` a tu nombre las dibujas tú y van en tu pull request.
+- **Diseñadoras:** no usan GitHub; entregan en una carpeta de Drive. Kerly recibe lo de la diseñadora principal y Sebastián lo de la de apoyo. Mateo aprueba los bocetos.
+
+## Cada semana
+
+Reunión semanal: se muestra lo hecho y las tareas de la semana siguiente pasan a **Listo** con su responsable. Si algo te frena, comenta en la tarea y avisa por el grupo el mismo día.
+
+---
+
+# Reglas técnicas
 
 ## 1. Entorno
 
 - **Godot 4.7.2 estable (estándar, no .NET).** Nadie debe abrir ni guardar el proyecto con otra versión.
 - Lenguaje: **GDScript**.
 - Si se decide subir de versión, se hace en un PR dedicado aprobado por todo el equipo.
-- Hito actual: **solo Zona 1 funcional** (ver [README](README.md) y [requisitos](docs/REQUISITOS.md)). No empieces trabajo de zonas 2–4 sin acuerdo previo.
 
 ## 2. Estándar de ramas
 
@@ -21,10 +54,10 @@ Formato: `<tipo>/<descripcion-corta-en-kebab-case>`
 | Tipo | Uso | Ejemplo |
 |------|-----|---------|
 | `feature` | Nueva funcionalidad | `feature/combate-por-turnos` |
-| `fix` | Corrección de error | `fix/colision-quinta-mera` |
-| `art` | Sprites, tilesets, UI | `art/tileset-zona1` |
+| `fix` | Corrección de error | `fix/colision-avenida` |
+| `art` | Sprites, tilesets, UI | `art/tileset-cevallos` |
 | `audio` | Música y efectos | `audio/sfx-combate` |
-| `map` | Mapas / pipeline OSM-Tiled | `map/zona1-tmx` |
+| `map` | Mapas | `map/avenida-cevallos` |
 | `docs` | Documentación | `docs/arquitectura` |
 | `chore` | Configuración, limpieza | `chore/gitignore-godot` |
 
@@ -40,7 +73,7 @@ Formato [Conventional Commits](https://www.conventionalcommits.org/es/) en espa�
 <tipo>(<alcance>): <descripción>
 ```
 
-Ejemplos: `feat(combate): agrega selección de acción`, `fix(jugador): corrige colisión con cercas`, `art(zona1): añade tileset de jardín`.
+Ejemplos: `feat(combate): agrega selección de acción`, `fix(jugador): corrige colisión con postes`, `art(cevallos): añade tileset de la avenida`.
 
 Commits pequeños y con un solo propósito.
 
@@ -70,12 +103,4 @@ Commits pequeños y con un solo propósito.
 - Tipado estático en GDScript siempre que sea posible.
 - **Evita editar la misma escena (`.tscn`) en paralelo**: coordina en el grupo. Prefiere escenas pequeñas y reutilizables para reducir conflictos.
 - No subas `.godot/` ni builds (ver `.gitignore`).
-- Todo asset debe ser gratuito o de licencia abierta (requisito RNF-03).
-
-## 6. Inicio del proyecto y arquitectura
-
-La gestión de issues, tablero y definiciones de "listo" y "terminado" está en [docs/GESTION_PROYECTO.md](docs/GESTION_PROYECTO.md). La arquitectura, la estructura de carpetas y el plan de construcción están en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md); los requisitos en [docs/REQUISITOS.md](docs/REQUISITOS.md). Si tu cambio altera la arquitectura, actualiza ese documento en el mismo PR.
-
-## 7. Dudas
-
-Consúltalas en el grupo del equipo o abre un issue en GitHub.
+- Todo asset debe ser gratuito o de licencia abierta .

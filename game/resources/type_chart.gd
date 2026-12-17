@@ -1,6 +1,6 @@
 class_name TypeChart
 extends RefCounted
-## Tipos ecológicos y tabla de efectividad. Ver docs/ARQUITECTURA.md §6.1.
+## Tipos ecológicos y tabla de efectividad. (Prototipo del diseño anterior; ver docs/DISENO.md.)
 
 enum MoveType { RECYCLE, UV_FILTER, FIREWALL, COMPOST, POLLUTION }
 enum CreatureType { PLASTIC, ORGANIC, CHEMICAL, SMOG, GUARDIAN }
