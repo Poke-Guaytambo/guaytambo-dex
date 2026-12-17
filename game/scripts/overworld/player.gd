@@ -1,34 +1,31 @@
 class_name Player
 extends CharacterBody2D
-## Jugador del overworld con movimiento en 4 direcciones.
+## Overworld player with 4-direction movement.
 ##
-## Hoja de sprites provisional (`assets/overworld/player_placeholder.png`):
-## - Hoja de 48x128 px con cuadros de 16x32 px, 3 columnas: reposo, paso A y paso B.
-## - Filas en orden: abajo, izquierda, derecha, arriba.
-## - Animaciones: `idle_<direccion>` y `walk_<direccion>` (down, left, right, up).
-## El arte definitivo solo debe reemplazar el PNG conservando este formato.
+## Placeholder sprite sheet (`assets/overworld/player_placeholder.png`):
+## - 48x128 px sheet with 16x32 px frames, 3 columns: idle, step A and step B.
+## - Rows in order: down, left, right, up.
+## - Animations: `idle_<direction>` and `walk_<direction>` (down, left, right, up).
+## The final art only has to replace the PNG, keeping this format.
 ##
-## Origen del nodo en los pies: el sprite usa offset (0, -16) y la colision una
-## forma pequena en (0, -4). Asi `y_sort` y el RayCast de interaccion parten del suelo.
+## The node origin is at the feet: the sprite uses offset (0, -16) and the
+## collision is a small shape at (0, -4), so `y_sort` and the interaction
+## RayCast start from the ground.
 ##
-## API para otros sistemas:
-## - `direccion_mirada`: vector unitario (UP, DOWN, LEFT o RIGHT) con la ultima
-##   direccion hacia la que mira el personaje. Lo usa el sistema de interaccion.
-## - `set_puede_moverse(valor)`: bloquea o reanuda el movimiento (dialogos y combate).
-##
-## Excepciones al codigo en ingles: `direccion_mirada` y `set_puede_moverse()` se
-## nombran asi porque el issue de movimiento y los sistemas de dialogos/combate
-## ya dependen de esos nombres.
+## API for other systems:
+## - `facing_direction`: unit vector (UP, DOWN, LEFT or RIGHT) with the last
+##   direction the character looked at. Used by the interaction system.
+## - `set_can_move(value)`: blocks or resumes movement (dialogs and combat).
 
 const SPEED := 60.0
 
-## Al pulsar varias direcciones gana una sola (sin diagonales): la ultima tecla
-## pulsada tiene prioridad; al soltarla vuelve a la que siga presionada.
+## When several directions are pressed only one wins (no diagonals): the last
+## key pressed has priority; releasing it goes back to the one still held.
 const DIRECTIONS := {
-	&"mover_arriba": Vector2.UP,
-	&"mover_abajo": Vector2.DOWN,
-	&"mover_izquierda": Vector2.LEFT,
-	&"mover_derecha": Vector2.RIGHT,
+	&"move_up": Vector2.UP,
+	&"move_down": Vector2.DOWN,
+	&"move_left": Vector2.LEFT,
+	&"move_right": Vector2.RIGHT,
 }
 
 const ANIMATION_SUFFIXES := {
@@ -38,8 +35,8 @@ const ANIMATION_SUFFIXES := {
 	Vector2.RIGHT: "right",
 }
 
-## Ultima direccion hacia la que mira el personaje (siempre un vector unitario).
-var direccion_mirada: Vector2 = Vector2.DOWN
+## Last direction the character looked at (always a unit vector).
+var facing_direction: Vector2 = Vector2.DOWN
 
 var _movement_enabled := true
 var _last_action: StringName = &""
@@ -48,7 +45,7 @@ var _last_action: StringName = &""
 
 
 func _ready() -> void:
-	_sprite.play("idle_%s" % ANIMATION_SUFFIXES[direccion_mirada])
+	_sprite.play("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
 
 
 func _physics_process(_delta: float) -> void:
@@ -61,14 +58,13 @@ func _physics_process(_delta: float) -> void:
 
 	velocity = direction * SPEED
 	move_and_slide()
-	direccion_mirada = direction
+	facing_direction = direction
 	_change_animation("walk_%s" % ANIMATION_SUFFIXES[direction])
 
 
-## Permite o bloquea el movimiento. Al bloquearlo el personaje se detiene y
-## vuelve al reposo mirando hacia su ultima direccion. Lo usan los dialogos y
-## el combate para ceder el control.
-func set_puede_moverse(value: bool) -> void:
+## Allows or blocks movement. When blocked the character stops and goes back
+## to idle, facing its last direction. Dialogs and combat use it to take control.
+func set_can_move(value: bool) -> void:
 	_movement_enabled = value
 	if not _movement_enabled:
 		velocity = Vector2.ZERO
@@ -93,7 +89,7 @@ func _read_direction() -> Vector2:
 
 
 func _play_idle() -> void:
-	_change_animation("idle_%s" % ANIMATION_SUFFIXES[direccion_mirada])
+	_change_animation("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
 
 
 func _change_animation(animation_name: StringName) -> void:

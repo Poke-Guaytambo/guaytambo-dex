@@ -11,21 +11,21 @@ jobs:
   convenciones:
     runs-on: ubuntu-latest
     steps:
-      - name: Título del PR (Conventional Commits)
+      - name: PR title (Conventional Commits)
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           pattern='^(feat|fix|art|audio|map|docs|chore|refactor|test)(\([a-z0-9_-]+\))?: .{3,}'
           if ! echo "$TITLE" | grep -Eq "$pattern"; then
-            echo "::error::El título debe seguir 'tipo(alcance): descripción'. Recibido: $TITLE"
+            echo "::error::The title must follow 'type(scope): description'. Got: $TITLE"
             exit 1
           fi
-      - name: Nombre de la rama
+      - name: Branch name
         env:
           BRANCH: ${{ github.head_ref }}
         run: |
           pattern='^(develop|(feature|fix|art|audio|map|docs|chore)/[a-z0-9][a-z0-9-]*|release/[a-z0-9.-]+)$'
           if ! echo "$BRANCH" | grep -Eq "$pattern"; then
-            echo "::error::La rama debe ser 'tipo/descripcion-en-kebab-case'. Recibido: $BRANCH"
+            echo "::error::The branch must be 'type/description-in-kebab-case'. Got: $BRANCH"
             exit 1
           fi

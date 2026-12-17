@@ -71,7 +71,7 @@ Equipo. 4 programadores y 2 diseñadoras (una con más carga y otra de apoyo). P
 | Estilo gráfico | Pixel art, tiles de 16×16 píxeles, pantalla base de 480×270. |
 | Plataforma | Navegador web primero. Windows queda como segunda salida. No hay versión móvil por ahora. |
 | Motor y lenguaje | Godot 4.7.2 estable (versión estándar, no .NET) y GDScript. |
-| Idioma | Español. |
+| Idioma | El juego se muestra en español; el código y los nombres de archivos van en inglés. |
 | Público | Estudiantes de colegio y público general. |
 | Duración de la demo | De 60 a 90 minutos. |
 | Dificultad | Un solo modo, pensado para escolares. Se revisa después de la demo. |
@@ -237,10 +237,10 @@ Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben s
 |---|---|
 | game/ | Proyecto de Godot (escenas y scripts). |
 | game/assets/ | PNG y JSON ya exportados; Godot los usa desde aquí. |
-| arte/plantillas/ | Archivos base de LibreSprite por tipo: personaje 16×32, tile 16×16, criatura de combate (96, 128 o 160), interfaz. |
-| arte/fuentes/ | Archivos editables (.lsprite o .aseprite) de cada asset. |
-| arte/paletas/ | Paleta global de unos 48 colores (.hex o .gpl) y, si hace falta, variantes por zona o clase. |
-| arte/guia_de_arte.md | Guía de arte: contorno, luz, nombres. Resume la sección 12. |
+| art/templates/ | Archivos base de LibreSprite por tipo: personaje 16×32, tile 16×16, criatura de combate (96, 128 o 160), interfaz. |
+| art/sources/ | Archivos editables (.lsprite o .aseprite) de cada asset. |
+| art/palettes/ | Paleta global de unos 48 colores (.hex o .gpl) y, si hace falta, variantes por zona o clase. |
+| art/art_guide.md | Guía de arte: contorno, luz, nombres. Resume la sección 12. |
 | docs/ | Definición del juego, criterios de «hecho» e instalación. Las carpetas de arte aún no existen. |
 
 #### Reglas propias del arte
@@ -279,7 +279,7 @@ Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben s
 #### Lista de revisión del arte (para cada PR de arte)
 
 - Tamaño exacto según la plantilla (personajes 16×32, tiles 16×16, criaturas de combate 96, 128 o 160 según la sección 12).
-- Colores solo de la paleta de arte/paletas/.
+- Colores solo de la paleta de art/palettes/.
 - Nombres de animación iguales a los tags de LibreSprite y fotogramas completos según el contrato de animación.
 - Punto de origen (pivote) igual al de la plantilla.
 - Captura del resultado dentro de Godot.
@@ -830,7 +830,7 @@ Teclado y mando. Como el juego corre en el navegador, las teclas del menú evita
 | Mapa | M | Select |
 | Pausa | Esc | Start |
 
-Las acciones se definen en el Input Map de Godot con nombres en español (mover_izquierda, atacar, esquivar, etc.) para que el teclado y el mando funcionen igual. Los botones del mando aparecen solo si se detecta un mando.
+Las acciones se definen en el Input Map de Godot con nombres en inglés (move_left, attack, dodge, etc.) para que el teclado y el mando funcionen igual. Los botones del mando aparecen solo si se detecta un mando.
 
 ### 10.2 Tutorial por mensajes
 

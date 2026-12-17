@@ -11,14 +11,13 @@ mono_crash.*.json
 build/
 exports/
 
-# Python (pipeline de mapas)
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-tools/osm_pipeline/data/
 
-# Sistema / editores
+# System / editors
 .DS_Store
 Thumbs.db
 .vscode/
