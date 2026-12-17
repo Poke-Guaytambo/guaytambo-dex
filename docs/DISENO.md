@@ -2,7 +2,7 @@
 
 **Nombre del juego: por definir.** RPG 2D de aventura y restauración ambiental ambientado en el centro de Ambato, Ecuador. Demo para el **18 de enero de 2027**.
 
-> Aviso sobre los datos: este documento fue redactado con apoyo de inteligencia artificial. Todo dato real (historia, fechas, lugares, nombres, hechos culturales) debe verificarse con fuentes confiables antes de usarse en el juego. Ver sección 11.
+> Aviso sobre los datos: todo dato real (historia, fechas, lugares, nombres, hechos culturales) debe verificarse con fuentes confiables antes de usarse en el juego. Ver sección 11.
 
 Cómo se trabaja (ramas, pull requests, tablero): [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -868,7 +868,7 @@ Cada sector entrega 3 tarjetas al completarse: un dato real sobre el lugar (hist
 
 ### 11.2 Regla estricta de verificación
 
-| Ningún dato real entra al juego sin verificar. No se usa ninguna información generada por IA sin comprobar, incluyendo la de este documento.<br>Dos fuentes como mínimo: una al menos institucional, académica o publicada (municipio, universidad, libro, museo, medio reconocido).<br>Dos personas: quien redacta no es quien verifica.<br>Tres estados: Borrador, Verificada y Rechazada. Solo las tarjetas «Verificada» pasan al juego.<br>Ante la duda, se omite. No se rellena con un dato dudoso.<br>Revisión final: idealmente por un historiador local o por la municipalidad, antes de publicar.<br>Las fechas y los nombres se vuelven a revisar antes de cada entrega. |
+| Ningún dato real entra al juego sin verificar. Esto incluye los datos que aparecen en este documento.<br>Dos fuentes como mínimo: una al menos institucional, académica o publicada (municipio, universidad, libro, museo, medio reconocido).<br>Dos personas: quien redacta no es quien verifica.<br>Tres estados: Borrador, Verificada y Rechazada. Solo las tarjetas «Verificada» pasan al juego.<br>Ante la duda, se omite. No se rellena con un dato dudoso.<br>Revisión final: idealmente por un historiador local o por la municipalidad, antes de publicar.<br>Las fechas y los nombres se vuelven a revisar antes de cada entrega. |
 |---|
 
 ### 11.3 Ficha de una tarjeta
