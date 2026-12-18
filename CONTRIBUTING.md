@@ -23,6 +23,19 @@ Cada tarea dice qué hacer, qué archivos tocar, cómo probarlo y cómo llamar l
 6. Abre el pull request hacia `develop` con `Closes #número` y mueve la tarjeta a **En revisión**.
 7. Pide revisión a un compañero. Con 1 aprobación, **Squash and merge**. La tarea se cierra y pasa sola a **Hecho**.
 
+## Idioma: inglés por dentro, español por fuera
+
+Para no olvidarlo:
+
+| En **inglés** | En **español** |
+|---|---|
+| Código: variables, funciones, clases, señales y comentarios | Todo lo que el jugador ve: diálogos, menús, nombres de objetos, mensajes y ayudas |
+| Nombres de archivos, carpetas, escenas, nodos, recursos y acciones del Input Map | Documentación, tareas, commits y pull requests |
+
+Los nombres propios no se traducen (`cevallos`, `don_segundo`, `jambu`, `guaytambo`).
+
+Ejemplo: en `recycle.tres` el `id` es `recycle` y el `display_name` es «Reciclar».
+
 ## Arte
 
 - **Programadores:** las tareas `art:` a tu nombre las dibujas tú y van en tu pull request.

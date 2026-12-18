@@ -1,8 +1,8 @@
 class_name CreatureData
 extends Resource
-## Datos de una criatura. Los .tres van en resources/creatures/.
+## Data of a creature. The .tres files go in resources/creatures/.
 
-## Igual al nombre del archivo.
+## Same as the file name.
 @export var id: StringName = &""
 @export var display_name: String = ""
 @export var sprite: Texture2D
@@ -10,5 +10,5 @@ extends Resource
 @export var type: TypeChart.CreatureType = TypeChart.CreatureType.PLASTIC
 @export var moves: Array[MoveData] = []
 @export_range(1, 4) var zone: int = 1
-## El jefe es el objetivo de la misión de la zona.
+## The boss is the target of the zone's quest.
 @export var is_boss: bool = false

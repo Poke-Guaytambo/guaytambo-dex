@@ -1,6 +1,6 @@
 class_name TypeChart
 extends RefCounted
-## Tipos ecológicos y tabla de efectividad. (Prototipo del diseño anterior; ver docs/DISENO.md.)
+## Ecological types and effectiveness chart. (Prototype of the previous design; see docs/DISENO.md.)
 
 enum MoveType { RECYCLE, UV_FILTER, FIREWALL, COMPOST, POLLUTION }
 enum CreatureType { PLASTIC, ORGANIC, CHEMICAL, SMOG, GUARDIAN }
@@ -9,7 +9,7 @@ const SUPER_EFFECTIVE := 2.0
 const NOT_VERY_EFFECTIVE := 0.5
 const NEUTRAL := 1.0
 
-## CHART[tipo de ataque][tipo de criatura]. Lo no listado vale NEUTRAL.
+## CHART[move type][creature type]. Anything not listed is NEUTRAL.
 const CHART := {
 	MoveType.RECYCLE: {
 		CreatureType.PLASTIC: SUPER_EFFECTIVE,
