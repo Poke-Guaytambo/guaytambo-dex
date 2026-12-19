@@ -1,27 +1,29 @@
 # Guía de color
 
-Documento de referencia para la paleta global del juego (`art/palettes/global.gpl`). Explica qué color es cada uno, para qué sirve y por qué se eligió. Complementa la sección 12 del documento de diseño.
+Documento de referencia para la paleta global del juego (`art/palettes/global.gpl`). Explica qué es cada color, para qué sirve y por qué se eligió. Complementa la sección 12 del documento de diseño.
 
-**Total: 87 colores** en tres grupos: contaminación (31), restaurado (32) y desfile (24).
+**Total: 87 colores** en tres grupos: contaminación (31), restaurado (32) y desfile (24). Todos los valores de esta guía se tomaron del archivo `global.gpl` entregado, no de una estimación.
 
 ## 1. Cómo leer las fichas
 
 Cada color se describe con tres sistemas de medida:
 
-- **HEX:** código hexadecimal que se usa en LibreSprite y en el archivo `.gpl`.
-- **RGB:** cantidad de rojo, verde y azul (0 a 255).
-- **HSL:** *matiz* (H, en grados de 0° a 360° sobre el círculo cromático), *saturación* (S, de 0 % gris a 100 % color puro) y *luminosidad* (L, de 0 % negro a 100 % blanco). Es el modelo definido en la especificación CSS Color del W3C.
+- **N.º:** posición del color dentro de `global.gpl` (de 1 a 87), para encontrarlo rápido en la paleta de LibreSprite.
+- **HEX:** código hexadecimal de seis cifras (`#RRGGBB`), el formato de color más usado en CSS.
+- **RGB:** cantidad de rojo, verde y azul (0 a 255). Es el espacio sRGB.
+- **HSL:** *matiz* (H), *saturación* (S) y *luminosidad* (L). El matiz es un ángulo sobre el círculo cromático (por ejemplo, el verde sRGB está en 120°). El modelo HSL fue propuesto por Joblove y Greenberg en 1978 y hoy está definido en la especificación CSS Color del W3C [12].
 
 Términos usados en esta guía:
 
 | Término | Significado |
 |---|---|
 | Matiz | El «color» en sentido estricto: verde, rojo, azul, etc. |
-| Saturación | Qué tan intenso o apagado es el color. |
-| Luminosidad | Qué tan claro u oscuro es. |
+| Saturación | Qué tan intenso o apagado es el color (0 % es gris, 100 % es color puro). |
+| Luminosidad | Qué tan claro u oscuro es (0 % negro, 100 % blanco). |
 | Rampa tonal | Serie de tonos del mismo color, de la sombra a la luz. |
 | Contorno | Línea de 1 px que rodea cada sprite. |
 | Acento | Color intenso que se usa en pocas zonas para atraer la vista. |
+| Neutro | Color casi sin saturación: gris, blanco humo o beige muy suave. |
 
 ## 2. Lógica general de la paleta
 
@@ -29,18 +31,18 @@ El juego cuenta una transformación: una ciudad contaminada que el jugador resta
 
 | Grupo | Colores | Saturación media | Luminosidad media | Qué comunica |
 |---|---|---|---|---|
-| Contaminación | 31 | 17 % | 40 % | Apagado, sucio, enfermo |
-| Restaurado | 32 | 35 % | 55 % | Ciudad sana y natural |
-| Desfile | 24 | 56 % | 42 % | Fiesta y celebración |
+| Contaminación | 31 | 18 % | 39 % | Apagado, sucio, enfermo |
+| Restaurado | 32 | 38 % | 55 % | Ciudad sana y natural |
+| Desfile | 24 | 63 % | 41 % | Fiesta y celebración |
 
-Los números salen de calcular el HSL de cada color de este documento. La saturación crece de un grupo al siguiente, y esa progresión es el recurso visual central del juego.
+Los números salen de calcular el HSL de cada color del archivo `global.gpl`. La saturación crece de un grupo al siguiente, y esa progresión es el recurso visual central del juego.
 
 Reglas derivadas de esa lógica:
 
 1. Un objeto contaminado usa **solo** colores del grupo de contaminación.
 2. Al limpiarlo, el objeto pasa a colores del grupo de restaurado, conservando su forma y su distribución de luces y sombras.
 3. Los colores de desfile se reservan para el prólogo, los carros alegóricos y los elementos festivos. Pueden aparecer como acento sobre objetos restaurados, nunca sobre objetos contaminados.
-4. Los grupos contaminación y restaurado comparten familias de matiz (verdes, grises, tierras) a propósito: así el jugador reconoce el mismo objeto antes y después de limpiarlo.
+4. Los grupos de contaminación y restaurado comparten familias de matiz (verdes, grises, tierras) a propósito: así el jugador reconoce el mismo objeto antes y después de limpiarlo.
 
 ## 3. Colores de contaminación
 
@@ -48,70 +50,70 @@ Grupo de colores apagados que representa el aire, el agua y las superficies degr
 
 **Por qué se eligieron:**
 
-- Saturación media baja (≈ 17 %): el color casi desaparece, lo que transmite pérdida de vida.
+- Saturación media baja (≈ 18 %): el color casi desaparece, lo que transmite pérdida de vida.
 - Dominan los verdes oliva y los grises: se asocian con moho, lodo, concreto sucio y smog.
 - Hay verdes azulados muy apagados para el agua estancada y la niebla.
 - Los marrones y el rojo óxido marcan residuos, manchas y zonas de peligro.
-- La luminosidad es baja en general, así que el mundo contaminado se ve más oscuro y pesado que el restaurado.
+- La luminosidad media es 39 %, menor que la del grupo restaurado (55 %): el mundo contaminado se ve más oscuro y pesado.
 
 ### Verdes de moho y musgo
 
-Verdes apagados con matiz entre 58° y 132°. Evocan moho, lodo y vegetación enferma.
+Verdes apagados. Evocan moho, lodo y vegetación enferma. Rango real: matiz 57°–136°, saturación 8 %–59 %, luminosidad 14 %–73 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#263028` | 38, 48, 40 | 132°, 12 %, 17 % | verde abeto oscuro | contorno y sombra profunda |
-| `#354237` | 53, 66, 55 | 129°, 11 %, 23 % | verde bosque sucio | sombra de follaje |
-| `#485834` | 72, 88, 52 | 87°, 26 %, 27 % | verde musgo | follaje en sombra |
-| `#5F704A` | 95, 112, 74 | 87°, 20 %, 36 % | verde oliva | follaje medio |
-| `#596251` | 89, 98, 81 | 92°, 9 %, 35 % | verde lodo | tono medio de moho |
-| `#545B4F` | 84, 91, 79 | 95°, 7 %, 33 % | verde grisáceo | superficies enmohecidas |
-| `#595B32` | 89, 91, 50 | 63°, 29 %, 28 % | verde oliva oscuro | hojas secas, algas |
-| `#716E21` | 113, 110, 33 | 58°, 55 %, 29 % | verde cieno | lodo, mancha viscosa |
-| `#848D6C` | 132, 141, 108 | 76°, 13 %, 49 % | verde salvia sucio | follaje claro |
-| `#93A05F` | 147, 160, 95 | 72°, 25 %, 50 % | verde moho | luz media de plantas |
-| `#B0B97A` | 176, 185, 122 | 69°, 31 %, 60 % | verde lima apagado | luz de plantas |
-| `#CED2A1` | 206, 210, 161 | 65°, 35 %, 73 % | verde ceniza | luz máxima verdosa |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 1 | `#1F2A22` | 31, 42, 34 | 136°, 15 %, 14 % | verde abeto oscuro | contorno y sombra profunda |
+| 4 | `#51594C` | 81, 89, 76 | 97°, 8 %, 32 % | verde grisáceo | superficies enmohecidas |
+| 12 | `#2F3E32` | 47, 62, 50 | 132°, 14 %, 21 % | verde bosque sucio | sombra de follaje |
+| 23 | `#435530` | 67, 85, 48 | 89°, 28 %, 26 % | verde musgo | follaje en sombra |
+| 34 | `#5C6F47` | 92, 111, 71 | 88°, 22 %, 36 % | verde oliva | follaje medio |
+| 45 | `#56604E` | 86, 96, 78 | 93°, 10 %, 34 % | verde lodo | tono medio de moho |
+| 48 | `#838D6B` | 131, 141, 107 | 78°, 14 %, 49 % | verde salvia sucio | follaje claro |
+| 56 | `#93A05E` | 147, 160, 94 | 72°, 26 %, 50 % | verde moho | luz media de plantas |
+| 67 | `#B1B97A` | 177, 185, 122 | 68°, 31 %, 60 % | verde lima apagado | luz de plantas |
+| 69 | `#57592E` | 87, 89, 46 | 63°, 32 %, 26 % | verde oliva oscuro | hojas secas, algas |
+| 78 | `#CFD2A2` | 207, 210, 162 | 64°, 35 %, 73 % | verde ceniza | luz máxima verdosa |
+| 80 | `#716D1D` | 113, 109, 29 | 57°, 59 %, 28 % | verde cieno | lodo, mancha viscosa |
 
 ### Verdes azulados: agua estancada y niebla
 
-Verdes con componente azul (matiz 96°–164°) y muy baja saturación. Evocan agua sin movimiento, humedad y neblina.
+Verdes con componente azul y muy baja saturación. Evocan agua sin movimiento, humedad y neblina. Rango real: matiz 96°–165°, saturación 10 %–19 %, luminosidad 30 %–83 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#465D57` | 70, 93, 87 | 164°, 14 %, 32 % | verde pizarra | agua estancada oscura |
-| `#648178` | 100, 129, 120 | 161°, 13 %, 45 % | jade apagado | agua estancada |
-| `#90A89A` | 144, 168, 154 | 145°, 12 %, 61 % | verde niebla | neblina, vapor |
-| `#CDDCCC` | 205, 220, 204 | 116°, 19 %, 83 % | verde humo | luz de niebla y smog |
-| `#B6BFB0` | 182, 191, 176 | 96°, 10 %, 72 % | gris salvia | superficies húmedas claras |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 3 | `#3F5B54` | 63, 91, 84 | 165°, 18 %, 30 % | verde pizarra | agua estancada oscura |
+| 14 | `#5F8077` | 95, 128, 119 | 164°, 15 %, 44 % | jade apagado | agua estancada |
+| 15 | `#B6BFB0` | 182, 191, 176 | 96°, 10 %, 72 % | gris salvia | superficies húmedas claras |
+| 25 | `#8DA89A` | 141, 168, 154 | 149°, 13 %, 61 % | verde niebla | neblina, vapor |
+| 26 | `#CCDCCD` | 204, 220, 205 | 124°, 19 %, 83 % | verde humo | luz de niebla y smog |
 
 ### Grises sucios: asfalto, concreto y smog
 
-Grises casi neutros (saturación de 3 % a 14 %) con ligera deriva cálida o verdosa. Evocan asfalto, concreto y aire contaminado.
+Grises casi neutros con ligera deriva cálida o verdosa. Evocan asfalto, concreto y aire contaminado. Rango real: matiz 240°–108°, saturación 3 %–15 %, luminosidad 14 %–68 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#313134` | 49, 49, 52 | 240°, 3 %, 20 % | gris carbón | asfalto, sombra |
-| `#28272C` | 40, 39, 44 | 252°, 6 %, 16 % | gris antracita | sombra máxima de objetos |
-| `#484843` | 72, 72, 67 | 60°, 4 %, 27 % | gris grafito cálido | concreto oscuro |
-| `#494C48` | 73, 76, 72 | 105°, 3 %, 29 % | gris grafito | metal sucio |
-| `#605F55` | 96, 95, 85 | 55°, 6 %, 35 % | gris pardo | concreto |
-| `#7C7A68` | 124, 122, 104 | 54°, 9 %, 45 % | gris topo | muros sucios |
-| `#9A9784` | 154, 151, 132 | 52°, 10 %, 56 % | gris arena sucia | concreto claro |
-| `#B8B5A0` | 184, 181, 160 | 53°, 14 %, 67 % | gris humo | luz de muros y smog |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 2 | `#2B2B2E` | 43, 43, 46 | 240°, 3 %, 17 % | gris carbón | asfalto, sombra |
+| 13 | `#44443F` | 68, 68, 63 | 60°, 4 %, 26 % | gris grafito cálido | concreto oscuro |
+| 24 | `#5E5D52` | 94, 93, 82 | 55°, 7 %, 35 % | gris pardo | concreto |
+| 35 | `#7B7966` | 123, 121, 102 | 54°, 9 %, 44 % | gris topo | muros sucios |
+| 46 | `#9A9783` | 154, 151, 131 | 52°, 10 %, 56 % | gris arena sucia | concreto claro |
+| 57 | `#B9B5A0` | 185, 181, 160 | 50°, 15 %, 68 % | gris humo | luz de muros y smog |
+| 58 | `#212026` | 33, 32, 38 | 250°, 9 %, 14 % | gris antracita | sombra máxima de objetos |
+| 70 | `#454944` | 69, 73, 68 | 108°, 4 %, 28 % | gris grafito | metal sucio |
 
 ### Tierra y óxido
 
-Marrones y rojos terrosos (matiz 4°–36° y 330°–335°). Evocan barro, óxido, residuos y manchas.
+Marrones y rojos terrosos. Evocan barro, óxido, residuos y manchas. Rango real: matiz 335°–34°, saturación 5 %–45 %, luminosidad 20 %–48 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#5A5348` | 90, 83, 72 | 37°, 11 %, 32 % | pardo umbra | suelo húmedo |
-| `#6A523E` | 106, 82, 62 | 27°, 26 %, 33 % | marrón barro | barro, madera podrida |
-| `#886C4A` | 136, 108, 74 | 33°, 30 %, 41 % | ocre apagado | tierra clara |
-| `#4B2623` | 75, 38, 35 | 4°, 36 %, 22 % | rojo óxido oscuro | óxido, mancha de peligro |
-| `#47373F` | 71, 55, 63 | 330°, 13 %, 25 % | ciruela sucia | manchas, sombra tóxica |
-| `#82767B` | 130, 118, 123 | 335°, 5 %, 49 % | gris malva | residuos, plástico viejo |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 36 | `#45323A` | 69, 50, 58 | 335°, 16 %, 23 % | ciruela sucia | manchas, sombra tóxica |
+| 37 | `#595044` | 89, 80, 68 | 34°, 13 %, 31 % | pardo umbra | suelo húmedo |
+| 47 | `#82757A` | 130, 117, 122 | 337°, 5 %, 48 % | gris malva | residuos, plástico viejo |
+| 59 | `#4A1F1C` | 74, 31, 28 | 4°, 45 %, 20 % | rojo óxido oscuro | óxido, mancha de peligro |
+| 68 | `#6B4F3A` | 107, 79, 58 | 26°, 30 %, 32 % | marrón barro | barro, madera podrida |
+| 79 | `#8A6A47` | 138, 106, 71 | 31°, 32 %, 41 % | ocre apagado | tierra clara |
 
 ## 4. Colores de restaurado
 
@@ -119,182 +121,182 @@ Grupo de colores de una ciudad sana: vegetación, agua limpia, madera, piedra y 
 
 **Por qué se eligieron:**
 
-- Saturación media intermedia (≈ 35 %): se ve claramente más vivo que lo contaminado, pero sigue siendo natural y legible.
-- Los verdes vuelven a tener un matiz franco de vegetación sana (≈ 100°).
+- Saturación media intermedia (≈ 38 %): se ve claramente más vivo que lo contaminado, pero sigue siendo natural y legible.
+- Los verdes recuperan un matiz franco de vegetación sana (80°–135°).
 - Aparecen azules y aguamarinas que en el grupo de contaminación no existen: el cielo y el agua se «recuperan».
-- Los marrones y beige representan materiales reales de la arquitectura del centro: madera, adobe, teja y piedra.
-- Los dos acentos chartreuse (saturación 100 %) son los únicos colores casi fluorescentes de la paleta. Se reservan para destellos al limpiar un punto, de modo que el cambio llame la atención.
-- Los neutros claros ofrecen luz y brillos sin usar blanco puro (el más claro es `#F0F0F0`).
+- Los marrones y beige representan materiales de la arquitectura del centro: madera, adobe, teja y piedra.
+- Los dos acentos de brillo (`#C4E31C` y `#DEE600`) tienen luminosidad 50 % y 45 %, y saturación 78 % y 100 %. Se reservan para destellos al limpiar un punto, de modo que el cambio llame la atención.
+- Los neutros claros ofrecen luz y brillos sin usar blanco puro: el color más claro de la paleta es `#F0F0F0`.
 
 ### Verdes vivos
 
-Verdes de vegetación sana (matiz 79°–126°), con saturación media-alta.
+Verdes de vegetación sana, con saturación media o alta. Rango real: matiz 80°–135°, saturación 23 %–54 %, luminosidad 19 %–69 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#28472B` | 40, 71, 43 | 126°, 28 %, 22 % | verde bosque | contorno y sombra de plantas |
-| `#57943A` | 87, 148, 58 | 101°, 44 %, 40 % | verde hoja | follaje medio |
-| `#B9D983` | 185, 217, 131 | 82°, 53 %, 68 % | verde brote | luz de follaje |
-| `#586341` | 88, 99, 65 | 79°, 21 %, 32 % | verde olivo | arbustos, sombra de pasto |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 16 | `#1C4426` | 28, 68, 38 | 135°, 42 %, 19 % | verde bosque | contorno y sombra de plantas |
+| 27 | `#4E9439` | 78, 148, 57 | 106°, 44 %, 40 % | verde hoja | follaje medio |
+| 38 | `#B8DA84` | 184, 218, 132 | 84°, 54 %, 69 % | verde brote | luz de follaje |
+| 71 | `#55613D` | 85, 97, 61 | 80°, 23 %, 31 % | verde olivo | arbustos, sombra de pasto |
 
 ### Acentos de brillo
 
-Únicos colores con saturación del 100 % de toda la paleta (matiz 62°–68°). Se usan en pocas zonas para marcar la limpieza.
+Colores de luminosidad y saturación altas. Se usan en pocas zonas para marcar la limpieza. Rango real: matiz 62°–69°, saturación 78 %–100 %, luminosidad 45 %–50 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#C4E200` | 196, 226, 0 | 68°, 100 %, 44 % | verde chartreuse | destello de limpieza, brotes |
-| `#DCE500` | 220, 229, 0 | 62°, 100 %, 45 % | amarillo chartreuse | destello de limpieza, efectos |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 60 | `#C4E31C` | 196, 227, 28 | 69°, 78 %, 50 % | verde chartreuse | destello de limpieza, brotes |
+| 82 | `#DEE600` | 222, 230, 0 | 62°, 100 %, 45 % | amarillo chartreuse | destello de limpieza, efectos |
 
 ### Agua y cielo
 
-Azules y verdes azulados (matiz 168°–221°). Agua limpia y cielo despejado.
+Azules y verdes azulados: agua limpia y cielo despejado. Rango real: matiz 169°–218°, saturación 40 %–70 %, luminosidad 28 %–69 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#327C76` | 50, 124, 118 | 175°, 43 %, 34 % | verde azulado | agua limpia oscura |
-| `#95D0C4` | 149, 208, 196 | 168°, 39 %, 70 % | aguamarina | agua limpia clara |
-| `#6696C2` | 102, 150, 194 | 209°, 43 %, 58 % | azul cielo | cielo, vidrio |
-| `#8B9FCB` | 139, 159, 203 | 221°, 38 %, 67 % | azul pervinca | cielo claro, reflejos |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 5 | `#5996C2` | 89, 150, 194 | 205°, 46 %, 55 % | azul cielo | cielo, vidrio |
+| 17 | `#167B75` | 22, 123, 117 | 176°, 70 %, 28 % | verde azulado | agua limpia oscura |
+| 49 | `#8DD1C5` | 141, 209, 197 | 169°, 42 %, 69 % | aguamarina | agua limpia clara |
+| 83 | `#869FCB` | 134, 159, 203 | 218°, 40 %, 66 % | azul pervinca | cielo claro, reflejos |
 
 ### Amarillos y dorados
 
-Amarillos cálidos de matiz 39°–50°. Luz solar, paja y metales.
+Amarillos cálidos: luz solar, paja y metales. Rango real: matiz 37°–49°, saturación 55 %–75 %, luminosidad 41 %–74 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#E7D372` | 231, 211, 114 | 50°, 71 %, 68 % | amarillo paja | luz cálida |
-| `#E7C88E` | 231, 200, 142 | 39°, 65 %, 73 % | trigo | luz sobre madera y adobe |
-| `#9F7C32` | 159, 124, 50 | 41°, 52 %, 41 % | ocre dorado | detalles metálicos |
-| `#A08E31` | 160, 142, 49 | 50°, 53 %, 41 % | oro viejo | bronce, detalles |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 6 | `#EBD373` | 235, 211, 115 | 48°, 75 %, 69 % | amarillo paja | luz cálida |
+| 39 | `#EBC88E` | 235, 200, 142 | 37°, 70 %, 74 % | trigo | luz sobre madera y adobe |
+| 63 | `#A37B2F` | 163, 123, 47 | 39°, 55 %, 41 % | ocre dorado | detalles metálicos |
+| 84 | `#A38D2F` | 163, 141, 47 | 49°, 55 %, 41 % | oro viejo | bronce, detalles |
 
 ### Madera, tierra y adobe
 
-Marrones y beige de matiz 15°–43° con saturación de 14 % a 52 %. Materiales de una ciudad sana.
+Marrones y beige: materiales de una ciudad sana. Rango real: matiz 13°–41°, saturación 16 %–63 %, luminosidad 23 %–67 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#5F3F1E` | 95, 63, 30 | 30°, 52 %, 25 % | nogal | madera oscura |
-| `#846546` | 132, 101, 70 | 30°, 31 %, 40 % | canela | madera media |
-| `#937A59` | 147, 122, 89 | 34°, 25 %, 46 % | arena oscura | madera clara, tierra |
-| `#967C59` | 150, 124, 89 | 34°, 26 %, 47 % | café con leche | adobe en sombra |
-| `#AE8F60` | 174, 143, 96 | 36°, 32 %, 53 % | tostado | adobe |
-| `#AE9D84` | 174, 157, 132 | 36°, 21 %, 60 % | beige | muros |
-| `#C2B492` | 194, 180, 146 | 43°, 28 %, 67 % | arena | luz sobre muros |
-| `#615146` | 97, 81, 70 | 24°, 16 %, 33 % | umbra | sombra de madera |
-| `#A28E83` | 162, 142, 131 | 21°, 14 %, 57 % | pardo rosado | piedra cálida |
-| `#9D4E34` | 157, 78, 52 | 15°, 50 %, 41 % | terracota | tejas |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 8 | `#603A16` | 96, 58, 22 | 29°, 63 %, 23 % | nogal | madera oscura |
+| 19 | `#876343` | 135, 99, 67 | 28°, 34 %, 40 % | canela | madera media |
+| 28 | `#967957` | 150, 121, 87 | 32°, 27 %, 46 % | arena oscura | madera clara, tierra |
+| 29 | `#B09D84` | 176, 157, 132 | 34°, 22 %, 60 % | beige | muros |
+| 30 | `#614D42` | 97, 77, 66 | 21°, 19 %, 32 % | umbra | sombra de madera |
+| 40 | `#B28E5F` | 178, 142, 95 | 34°, 35 %, 54 % | tostado | adobe |
+| 51 | `#A48D82` | 164, 141, 130 | 19°, 16 %, 58 % | pardo rosado | piedra cálida |
+| 61 | `#C4B492` | 196, 180, 146 | 41°, 30 %, 67 % | arena | luz sobre muros |
+| 62 | `#997B57` | 153, 123, 87 | 33°, 27 %, 47 % | café con leche | adobe en sombra |
+| 74 | `#A3492F` | 163, 73, 47 | 13°, 55 %, 41 % | terracota | tejas |
 
 ### Neutros claros
 
-Blancos y grises casi sin saturación. Piedra, muros encalados y brillos.
+Blancos y grises casi sin saturación: piedra, muros encalados y brillos. Rango real: matiz 206°–180°, saturación 0 %–44 %, luminosidad 47 %–94 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#F0F0F0` | 240, 240, 240 | 0°, 0 %, 94 % | blanco humo | brillos, nieve, cal |
-| `#EDE5D2` | 237, 229, 210 | 42°, 43 %, 88 % | marfil | muros claros, papel |
-| `#D5DAD3` | 213, 218, 211 | 103°, 9 %, 84 % | gris perla | piedra clara |
-| `#BABABA` | 186, 186, 186 | 0°, 0 %, 73 % | gris plata | metal limpio |
-| `#BFBAB0` | 191, 186, 176 | 40°, 10 %, 72 % | gris piedra | piedra |
-| `#AFB3B6` | 175, 179, 182 | 206°, 5 %, 70 % | gris azulado | piedra fría |
-| `#A7B5B5` | 167, 181, 181 | 180°, 9 %, 68 % | gris pizarra claro | pizarra, sombra fría |
-| `#797779` | 121, 119, 121 | 300°, 1 %, 47 % | pizarra | sombra de piedra |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 7 | `#F0F0F0` | 240, 240, 240 | 0°, 0 %, 94 % | blanco humo | brillos, nieve, cal |
+| 18 | `#BABABA` | 186, 186, 186 | 0°, 0 %, 73 % | gris plata | metal limpio |
+| 41 | `#AFB3B6` | 175, 179, 182 | 206°, 5 %, 70 % | gris azulado | piedra fría |
+| 50 | `#A5B5B5` | 165, 181, 181 | 180°, 10 %, 68 % | gris pizarra claro | pizarra, sombra fría |
+| 52 | `#787678` | 120, 118, 120 | 300°, 1 %, 47 % | pizarra | sombra de piedra |
+| 72 | `#EEE5D3` | 238, 229, 211 | 40°, 44 %, 88 % | marfil | muros claros, papel |
+| 73 | `#C0BAB0` | 192, 186, 176 | 37°, 11 %, 72 % | gris piedra | piedra |
+| 81 | `#D5DAD3` | 213, 218, 211 | 103°, 9 %, 84 % | gris perla | piedra clara |
 
 ## 5. Colores de desfile
 
-Grupo de colores festivos que remite a la Fiesta de la Fruta y de las Flores de Ambato. El juego empieza con el desfile de la avenida Cevallos y la contaminación llega justo después, por eso estos colores son el recuerdo de lo que se perdió y lo que se quiere recuperar.
+Grupo de colores festivos que remite a la Fiesta de la Fruta y de las Flores de Ambato. El juego empieza con el desfile de la avenida Cevallos y la contaminación llega justo después, por eso estos colores representan lo que se perdió y lo que se quiere recuperar.
 
 **Por qué se eligieron:**
 
-- Saturación media más alta de la paleta (≈ 56 %): es el único grupo con rojos, magentas y naranjas intensos.
+- Saturación media más alta de la paleta (≈ 63 %): es el grupo con los rojos, magentas y naranjas más intensos.
 - Cubre cada familia de matiz: rojo, naranja, amarillo, verde, azul y violeta. Esa variedad es la que se ve en las flores, las frutas y los adornos de un desfile.
-- Los rojos y verdes de este grupo se relacionan con la bandera de Ambato y de la provincia (ver sección 7).
-- Los verdes son más amarillentos (matiz 72°–79°) que los del grupo de restaurado: así se distingue el follaje decorativo de los carros del follaje del paisaje.
+- Los rojos y verdes se relacionan con la bandera de Ambato y de la provincia (ver sección 7).
+- Los verdes de follaje son más amarillentos (matiz 71°–79°) que los verdes vivos del grupo restaurado (80°–135°): así se distingue el follaje decorativo de los carros del follaje del paisaje.
 
 ### Magentas y rosas
 
-Matiz 327°–331°. Flores de jardín como claveles y rosas.
+Flores de jardín como claveles y rosas. Rango real: matiz 328°–331°, saturación 55 %–68 %, luminosidad 39 %–54 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#A22C65` | 162, 44, 101 | 331°, 57 %, 40 % | magenta frambuesa | flores oscuras, telas |
-| `#C34E8F` | 195, 78, 143 | 327°, 49 %, 54 % | rosa fucsia | flores, adornos |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 9 | `#A82062` | 168, 32, 98 | 331°, 68 %, 39 % | magenta frambuesa | flores oscuras, telas |
+| 21 | `#CA478D` | 202, 71, 141 | 328°, 55 %, 54 % | rosa fucsia | flores, adornos |
 
 ### Rojos
 
-Matiz 353°–10° (rojo carmesí a caoba). Frutas rojas y la franja roja de la bandera provincial.
+Frutas rojas y la franja roja de la bandera provincial. Rango real: matiz 351°–2°, saturación 80 %–100 %, luminosidad 17 %–38 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#AF1F2C` | 175, 31, 44 | 355°, 70 %, 40 % | rojo carmesí | fruta, adornos, bandera |
-| `#6E170F` | 110, 23, 15 | 5°, 76 %, 25 % | caoba | sombra de rojos |
-| `#59161E` | 89, 22, 30 | 353°, 60 %, 22 % | burdeos | mora, sombra de rojos |
-| `#551003` | 85, 16, 3 | 10°, 93 %, 17 % | rojo oscuro | sombra profunda de rojos |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 32 | `#5A0A15` | 90, 10, 21 | 352°, 80 %, 20 % | burdeos | mora, sombra de rojos |
+| 66 | `#560300` | 86, 3, 0 | 2°, 100 %, 17 % | rojo oscuro | sombra profunda de rojos |
+| 77 | `#B70B25` | 183, 11, 37 | 351°, 89 %, 38 % | rojo carmesí | fruta, adornos, bandera |
+| 87 | `#710805` | 113, 8, 5 | 2°, 92 %, 23 % | caoba | sombra de rojos |
 
 ### Naranjas
 
-Matiz 19°–37°. Frutas de pulpa naranja y cálida, adornos y luz de fiesta.
+Frutas de pulpa naranja, adornos y luz de fiesta. Rango real: matiz 17°–36°, saturación 82 %–97 %, luminosidad 35 %–60 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#A55318` | 165, 83, 24 | 25°, 75 %, 37 % | siena | adornos, sombra de naranjas |
-| `#A13F13` | 161, 63, 19 | 19°, 79 %, 35 % | naranja óxido | adornos |
-| `#BB5B0A` | 187, 91, 10 | 27°, 90 %, 39 % | naranja calabaza | adornos, fruta |
-| `#F5AE38` | 245, 174, 56 | 37°, 90 %, 59 % | naranja durazno | fruta, luz festiva |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 20 | `#AB4E11` | 171, 78, 17 | 24°, 82 %, 37 % | siena | adornos, sombra de naranjas |
+| 42 | `#A8380A` | 168, 56, 10 | 17°, 89 %, 35 % | naranja óxido | adornos |
+| 44 | `#FCAD37` | 252, 173, 55 | 36°, 97 %, 60 % | naranja durazno | fruta, luz festiva |
+| 55 | `#C35604` | 195, 86, 4 | 26°, 96 %, 39 % | naranja calabaza | adornos, fruta |
 
 ### Amarillos y dorados
 
-Matiz 48°–53°. Frutas amarillas, luces y dorados.
+Frutas amarillas, luces y dorados. Rango real: matiz 47°–52°, saturación 74 %–76 %, luminosidad 41 %–58 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#DCBB34` | 220, 187, 52 | 48°, 71 %, 53 % | dorado | adornos metálicos, luz |
-| `#DFCD45` | 223, 205, 69 | 53°, 71 %, 57 % | amarillo canario | luz, flores amarillas |
-| `#B59819` | 181, 152, 25 | 49°, 76 %, 40 % | mostaza | sombra de amarillos |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 31 | `#E1BB34` | 225, 187, 52 | 47°, 74 %, 54 % | dorado | adornos metálicos, luz |
+| 65 | `#E3CD46` | 227, 205, 70 | 52°, 74 %, 58 % | amarillo canario | luz, flores amarillas |
+| 76 | `#B99719` | 185, 151, 25 | 47°, 76 %, 41 % | mostaza | sombra de amarillos |
 
 ### Verdes de follaje
 
-Matiz 72°–79°. Follaje que decora los carros alegóricos.
+Follaje que decora los carros alegóricos. Rango real: matiz 71°–79°, saturación 23 %–61 %, luminosidad 17 %–67 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#5C682A` | 92, 104, 42 | 72°, 42 %, 29 % | oliva | follaje de carros |
-| `#90AE3A` | 144, 174, 58 | 76°, 50 %, 45 % | verde manzana | manzana, follaje |
-| `#3D4918` | 61, 73, 24 | 75°, 51 %, 19 % | oliva oscuro | sombra de follaje |
-| `#B3BF99` | 179, 191, 153 | 79°, 23 %, 67 % | salvia claro | luz de follaje |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 11 | `#5A6626` | 90, 102, 38 | 71°, 46 %, 27 % | oliva | follaje de carros |
+| 22 | `#8EAF3A` | 142, 175, 58 | 77°, 50 %, 46 % | verde manzana | manzana, follaje |
+| 33 | `#384611` | 56, 70, 17 | 76°, 61 %, 17 % | oliva oscuro | sombra de follaje |
+| 86 | `#B3BF99` | 179, 191, 153 | 79°, 23 %, 67 % | salvia claro | luz de follaje |
 
 ### Azules y violetas
 
-Matiz 226°–259°. Flores, telas y sombras frías de fiesta.
+Flores, telas y sombras frías de fiesta. Rango real: matiz 221°–260°, saturación 41 %–48 %, luminosidad 20 %–56 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#4960A9` | 73, 96, 169 | 226°, 40 %, 47 % | azul cobalto | telas, flores |
-| `#697BBE` | 105, 123, 190 | 227°, 40 %, 58 % | pervinca | flores, luz fría |
-| `#2A2B5C` | 42, 43, 92 | 239°, 37 %, 26 % | índigo | sombra azul |
-| `#312350` | 49, 35, 80 | 259°, 39 %, 23 % | berenjena | contorno y sombra festiva |
-| `#644CA6` | 100, 76, 166 | 256°, 37 %, 47 % | amatista | flores, telas |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 43 | `#2B1B4C` | 43, 27, 76 | 260°, 48 %, 20 % | berenjena | contorno y sombra festiva |
+| 53 | `#3C5EA8` | 60, 94, 168 | 221°, 47 %, 45 % | azul cobalto | telas, flores |
+| 54 | `#322158` | 50, 33, 88 | 259°, 45 %, 24 % | violeta oscuro | sombra violeta de fiesta |
+| 64 | `#617ABD` | 97, 122, 189 | 224°, 41 %, 56 % | pervinca | flores, luz fría |
+| 75 | `#212459` | 33, 36, 89 | 237°, 46 %, 24 % | índigo | sombra azul |
 
 ### Neutros cálidos
 
-Beiges y grises con deriva rosada. Telas y adornos suaves.
+Beiges y grises con deriva rosada: telas y adornos suaves. Rango real: matiz 5°–19°, saturación 11 %–21 %, luminosidad 56 %–80 %.
 
-| HEX | RGB | HSL | Nombre | Uso |
-|---|---|---|---|---|
-| `#A48778` | 164, 135, 120 | 20°, 19 %, 56 % | beige rosado | telas, piel de adornos |
-| `#D0C7C6` | 208, 199, 198 | 6°, 10 %, 80 % | gris perla rosado | luz suave |
+| N.º | HEX | RGB | HSL | Nombre | Uso |
+|---|---|---|---|---|---|
+| 10 | `#A78677` | 167, 134, 119 | 19°, 21 %, 56 % | beige rosado | telas, piel de adornos |
+| 85 | `#D1C7C6` | 209, 199, 198 | 5°, 11 %, 80 % | gris perla rosado | luz suave |
 
 ## 6. Contornos, sombras y luz
 
 **Contorno.** Cada sprite lleva un contorno de 1 px, oscuro y nunca negro puro. Cada grupo tiene el suyo:
 
-| Grupo | Contorno | HSL |
-|---|---|---|
-| Contaminación | `#263028` | 132°, 12 %, 17 % |
-| Restaurado | `#28472B` | 126°, 28 %, 22 % |
-| Desfile | `#312350` | 259°, 39 %, 23 % |
+| Grupo | Contorno | N.º | HSL |
+|---|---|---|---|
+| Contaminación | `#1F2A22` | 1 | 136°, 15 %, 14 % |
+| Restaurado | `#1C4426` | 16 | 135°, 42 %, 19 % |
+| Desfile | `#2B1B4C` | 43 | 260°, 48 %, 20 % |
 
-Los tres son oscuros pero conservan matiz (verde o violeta), por eso no se confunden con negro puro y se integran mejor con los colores de relleno.
+Los tres son oscuros pero conservan matiz (verde o violeta), por eso no se confunden con negro puro y se integran mejor con los colores de relleno. La paleta no incluye `#000000` ni `#FFFFFF`.
 
 **Luz.** Viene desde arriba a la izquierda. En cada rampa, el tono más claro va en el borde superior izquierdo y el más oscuro en el borde inferior derecho.
 
@@ -302,11 +304,11 @@ Los tres son oscuros pero conservan matiz (verde o violeta), por eso no se confu
 
 | Rampa | Colores | Luminosidad (L) |
 |---|---|---|
-| Verde contaminado | `#263028` → `#485834` → `#93A05F` → `#CED2A1` | 17 % → 27 % → 50 % → 73 % |
-| Verde restaurado | `#28472B` → `#57943A` → `#B9D983` | 22 % → 40 % → 68 % |
-| Madera restaurada | `#5F3F1E` → `#846546` → `#AE8F60` → `#C2B492` | 25 % → 40 % → 53 % → 67 % |
-| Rojo de desfile | `#551003` → `#6E170F` → `#AF1F2C` | 17 % → 25 % → 40 % |
-| Violeta de desfile | `#312350` → `#644CA6` → `#697BBE` | 23 % → 47 % → 58 % |
+| Verde contaminado | `#1F2A22` → `#435530` → `#93A05E` → `#CFD2A2` | 14 % → 26 % → 50 % → 73 % |
+| Verde restaurado | `#1C4426` → `#4E9439` → `#B8DA84` | 19 % → 40 % → 69 % |
+| Madera restaurada | `#603A16` → `#876343` → `#B28E5F` → `#C4B492` | 23 % → 40 % → 54 % → 67 % |
+| Rojo de desfile | `#560300` → `#710805` → `#B70B25` | 17 % → 23 % → 38 % |
+| Azul de desfile | `#212459` → `#3C5EA8` → `#617ABD` | 24 % → 45 % → 56 % |
 
 Dentro de cada rampa la luminosidad sube de forma ordenada, que es lo que permite leer el volumen del objeto.
 
@@ -319,10 +321,10 @@ Importante: **no existe una paleta oficial publicada de la Fiesta de la Fruta y 
 | La fiesta nació el 17 de febrero de 1951, tras el terremoto del 5 de agosto de 1949, como muestra de entusiasmo de los ambateños. | El juego trata de una ciudad que se reconstruye: la paleta pasa de lo dañado a lo restaurado. | [1] |
 | Los carros alegóricos del desfile son multicolores y se elaboran con productos naturales. | Rango completo de matices en el grupo de desfile. | [2] |
 | Las frutas más representativas de la zona incluyen pera, claudia, manzana, durazno y uvilla; la provincia también destaca en mora, fresa y frutilla. | Rojos, naranjas, amarillos y verdes de fruta. | [3] [4] |
-| La manzana de la zona es verde con zonas rojizas donde le da el sol; la pera uvilla tiene pulpa amarilla. | Verde manzana `#90AE3A`, rojo carmesí `#AF1F2C` y amarillo canario `#DFCD45`. | [5] |
+| La manzana de la zona es verde con zonas rojizas donde le da el sol; la pera uvilla tiene pulpa amarilla. | Verde manzana `#8EAF3A`, rojo carmesí `#B70B25` y amarillo canario `#E3CD46`. | [5] |
 | Entre las flores de Ambato se mencionan crisantemos, claveles, gladiolos y nardos, y la ciudad recibió el nombre de «Tierra de las flores y las frutas». | Magentas, rosas, violetas y rojos. | [6] |
 | En el desfile se adornaron personas y edificios con claudias, peras, duraznos, capulíes, rosas y flores. | Uso de los colores de desfile como decoración sobre edificios y personajes. | [7] |
-| La bandera usada por Ambato y la provincia de Tungurahua tiene tres franjas horizontales: roja, verde y roja. Según el sitio provincial citado por Flags of the World, el rojo simboliza el carácter obstinado de su gente y el verde, la felicidad y el color de los campos. | Rojo carmesí `#AF1F2C` en el grupo de desfile y verde hoja `#57943A` en el de restaurado, como pareja de identidad local. | [8] [9] |
+| La bandera usada por Ambato y la provincia de Tungurahua tiene tres franjas horizontales: roja, verde y roja. Según el sitio provincial citado por Flags of the World, el rojo simboliza el carácter obstinado de su gente y el verde, la felicidad y el color de los campos. | Rojo carmesí `#B70B25` en el grupo de desfile y verde hoja `#4E9439` en el de restaurado, como pareja de identidad local. | [8] [9] |
 
 Las correspondencias entre color y fruta o flor son una interpretación artística. Las fuentes confirman qué frutas y flores existen y se usan en la fiesta; no fijan su tono exacto en el juego.
 
@@ -337,20 +339,18 @@ Aplicación en el juego:
 
 | Contorno | Colores del grupo con 3:1 o más | Más claro contra el contorno | Más difícil de separar |
 |---|---|---|---|
-| `#263028` (Contaminación) | 12 de 31 | `#CDDCCC` (9.6:1) | `#4B2623` (1.0:1) |
-| `#28472B` (Restaurado) | 20 de 32 | `#F0F0F0` (9.1:1) | `#5F3F1E` (1.1:1) |
-| `#312350` (Desfile) | 11 de 24 | `#DFCD45` (8.7:1) | `#551003` (1.0:1) |
+| `#1F2A22` (Contaminación) | 12 de 31 | `#CCDCCD` (10.4:1) | `#2B2B2E` (1.1:1) |
+| `#1C4426` (Restaurado) | 20 de 32 | `#F0F0F0` (9.7:1) | `#603A16` (1.1:1) |
+| `#2B1B4C` (Desfile) | 11 de 24 | `#E3CD46` (9.6:1) | `#560300` (1.0:1) |
 
-Por eso, cuando un relleno oscuro o medio quede pegado a su contorno, se separa con una luz en el borde superior izquierdo o con un tono de la rampa más claro, no con el contorno solamente.
-
-La relación de contraste se calcula con la fórmula de luminancia relativa de WCAG 2.
+Por eso, cuando un relleno oscuro o medio quede pegado a su contorno, se separa con una luz en el borde superior izquierdo o con un tono más claro de la rampa, no con el contorno solamente. La relación de contraste se calcula con la fórmula de luminancia relativa de WCAG 2.
 
 ## 9. Reglas de uso
 
 1. Usar solo los colores de esta guía. Ningún color fuera de `global.gpl`.
 2. Contorno de 1 px con el color indicado para el grupo del objeto.
 3. No usar blanco puro (`#FFFFFF`) ni negro puro (`#000000`): no están en la paleta.
-4. Los acentos chartreuse (`#C4E200`, `#DCE500`) se usan en pocas zonas por pantalla.
+4. Los acentos de brillo (`#C4E31C`, `#DEE600`) se usan en pocas zonas por pantalla.
 5. Los colores de desfile no se usan en objetos contaminados.
 6. Si falta un color para un caso real, se propone en el issue y se agrega a la paleta; nadie lo añade por su cuenta.
 
@@ -367,4 +367,4 @@ La relación de contraste se calcula con la fórmula de luminancia relativa de W
 - [9] Flags of the World. Tungurahua Province. Cita el sitio web oficial de la provincia. <https://fotw.info/FLAGS/ec-t.html>
 - [10] W3C. Understanding Success Criterion 1.4.1: Use of Color (WCAG 2.1). <https://www.w3.org/WAI/WCAG21/Understanding/Use-of-Color.html>
 - [11] W3C. Understanding Success Criterion 1.4.11: Non-text Contrast (WCAG 2.2). <https://w3.org/WAI/WCAG22/Understanding/non-text-contrast>
-- [12] W3C. CSS Color Module (modelo HSL). <https://www.w3.org/TR/css-color-4/>
+- [12] W3C. CSS Color Module Level 4 (hue como ángulo del círculo cromático; HSL). Modelo HSL original: G. H. Joblove y D. Greenberg, «Color spaces for computer graphics», ACM SIGGRAPH Computer Graphics 12(3), 1978. <https://www.w3.org/TR/css-color-4/>
