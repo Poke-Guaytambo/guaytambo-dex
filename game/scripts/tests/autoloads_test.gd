@@ -52,15 +52,15 @@ func _test_game_state() -> void:
 func _test_quest_manager() -> void:
 	_section("QuestManager")
 	var quest := &"a_broom_to_start"
-	_check("initial state", _state_name(QuestManager.get_state(quest)), "PENDIENTE")
+	_check("initial state", _state_name(QuestManager.get_state(quest)), "PENDING")
 	_check("complete before start", QuestManager.complete(quest), false)
 	_check("start", QuestManager.start(quest), true)
 	_check("start twice", QuestManager.start(quest), false)
 	_check("complete", QuestManager.complete(quest), true)
-	_check("final state", _state_name(QuestManager.get_state(quest)), "COMPLETADA")
+	_check("final state", _state_name(QuestManager.get_state(quest)), "COMPLETED")
 	_check_signals([
-		"quest_changed(a_broom_to_start, EN_CURSO)",
-		"quest_changed(a_broom_to_start, COMPLETADA)",
+		"quest_changed(a_broom_to_start, IN_PROGRESS)",
+		"quest_changed(a_broom_to_start, COMPLETED)",
 	])
 
 
