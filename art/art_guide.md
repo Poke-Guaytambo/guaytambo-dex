@@ -354,7 +354,18 @@ Por eso, cuando un relleno oscuro o medio quede pegado a su contorno, se separa 
 5. Los colores de desfile no se usan en objetos contaminados.
 6. Si falta un color para un caso real, se propone en el issue y se agrega a la paleta; nadie lo añade por su cuenta.
 
-## 10. Fuentes
+## 10. Archivos y nombres
+
+- **Formato:** PNG, en tiras horizontales de fotogramas (spritesheets), sin escalar. El editable va en `art/sources/` y la paleta en `art/palettes/`.
+- **Nombres:** en inglés y en `snake_case` (minúsculas, palabras separadas por guion bajo, sin espacios ni tildes). Ejemplos: `enemy_paper_walk_01.png`, `tileset_cevallos.png`, `icon_guaytambo_fresh.png`.
+- **Nombres propios:** no se traducen (`cevallos`, `don_segundo`, `jambu`, `guaytambo`).
+- **Animaciones:** cada animación lleva un tag con su nombre exacto (`idle`, `walk_down`, `attack`). El código usa esos nombres y nunca se renombran en el código: el ajuste lo hace quien dibujó.
+- **Paleta:** `art/palettes/global.png` es una vista de referencia en cuadrícula de 11×8 muestras (88 casillas para 87 colores; uno se repite). La paleta real es `global.gpl`.
+- **Qué va en español:** solo lo que ve el jugador. Los nombres de archivo siempre van en inglés.
+
+Las medidas de cada tipo de arte están en `docs/DISENO.md`, sección 12.2.
+
+## 11. Fuentes
 
 - [1] Contexto histórico de la Fiesta de la Fruta y de las Flores y el diseño de los carros alegóricos. PUCE Ambato, 2017. <https://repositorio.puce.edu.ec/handle/123456789/7865>
 - [2] El Universo. «Identidad e historia ambateña en el desfile», 16/02/2015. <https://www.eluniverso.com/vida-estilo/2015/02/16/nota/4560971/identidad-e-historia-ambatena-desfile>

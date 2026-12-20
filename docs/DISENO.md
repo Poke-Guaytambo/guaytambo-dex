@@ -239,7 +239,7 @@ Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben s
 | game/assets/ | PNG y JSON ya exportados; Godot los usa desde aquí. |
 | art/templates/ | Archivos base de LibreSprite por tipo: personaje 16×32, tile 16×16, criatura de combate (96, 128 o 160), interfaz. |
 | art/sources/ | Archivos editables (.lsprite o .aseprite) de cada asset. |
-| art/palettes/ | Paleta global de unos 48 colores (.hex o .gpl) y, si hace falta, variantes por zona o clase. |
+| art/palettes/ | Paleta global de 87 colores (.hex o .gpl) y, si hace falta, variantes por zona o clase. |
 | art/art_guide.md | Guía de arte: contorno, luz, nombres. Resume la sección 12. |
 | docs/ | Definición del juego, criterios de «hecho» e instalación. Las carpetas de arte aún no existen. |
 
@@ -904,7 +904,7 @@ Los consejos del bestiario son prácticos y comprobables (por ejemplo, qué se h
 ### 12.1 Estilo
 
 - Pixel art con contorno de 1 píxel oscuro (no negro puro) y luz que viene desde arriba a la izquierda.
-- Paleta global única de unos 48 colores, definida por la persona líder de arte en la primera semana. Nadie usa colores fuera de la paleta.
+- Paleta global única de 87 colores, definida por la persona líder de arte en la primera semana. Nadie usa colores fuera de la paleta.
 - Lo contaminado se ve apagado y verdoso. Lo restaurado se ve saturado, con los colores de la fiesta. Es el recurso visual central del juego.
 - Las imágenes se entregan sin escalar, en PNG con transparencia.
 - Los fondos y los edificios de un sector comparten tileset; los edificios se dibujan en piezas para armar fachadas distintas.
@@ -1468,7 +1468,7 @@ Medidas en la sección 12. Esta es la lista mínima que necesita la demo.
 
 | Grupo | Elementos | Responsable |
 |---|---|---|
-| Paleta | Paleta global de unos 48 colores | Líder de arte (semana 1) |
+| Paleta | Paleta global de 87 colores | Líder de arte (semana 1) |
 | Protagonista | Versiones masculina y femenina: caminar, ataque (48×48), esquiva, defensa, daño, limpiar, derrota, vista de espaldas de combate (96×96) | Principal |
 | NPC | Don Segundo, Doña Rosita, Jambu (16×32 y retrato 48×48), ciudadanos del desfile | Apoyo |
 | Hordas | Los 7 enemigos con caminar, ataque y derrota | Principal y programadores |
