@@ -36,6 +36,8 @@ Los nombres propios no se traducen (`cevallos`, `don_segundo`, `jambu`, `guaytam
 
 Ejemplo: en `recycle.tres` el `id` es `recycle` y el `display_name` es «Reciclar».
 
+Lo mismo vale para los estados y los ids del código (por ejemplo `PENDING`, `IN_PROGRESS`, `COMPLETED`): van en inglés y nunca se muestran tal cual. El texto que ve el jugador sale de una tabla en español.
+
 ## Arte
 
 - **Programadores:** las tareas `art:` a tu nombre las dibujas tú y van en tu pull request.
