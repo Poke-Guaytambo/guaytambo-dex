@@ -7,4 +7,6 @@ extends Node2D
 
 
 func _ready() -> void:
+	# The camera must not show anything outside the 480x270 test map.
+	$Player/Camera2D.set_limits(Rect2(0, 0, 480, 270))
 	print("Poke-Guaytambo - Godot %s" % Engine.get_version_info().string)
