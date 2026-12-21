@@ -857,6 +857,8 @@ No hay un tutorial largo. Cada control aparece una sola vez como un mensaje en p
 - Máximo de 3 líneas visibles por cuadro y unos 60 caracteres por línea; máximo de 6 cuadros por conversación.
 - Retrato de 48×48 píxeles con 3 expresiones (neutral, contento y preocupado) para los NPC con nombre.
 - Los textos se escriben en una hoja de cálculo y se exportan a JSON por sector, para que el contenido no dependa de quien programa.
+- El cuadro de diálogo se instancia desde `res://scenes/ui/dialog_box.tscn` y usa una capa de interfaz fija (`CanvasLayer`). El método `start_dialog(dialog_path, player)` inicia la conversación, bloquea al jugador si se proporciona y emite la señal `dialog_finished` al finalizar.
+- Para exportar el juego hay que incluir `*.json` en el filtro de archivos que no son recursos de Godot.
 
 Ejemplo (Don Segundo, primera conversación): «Eh, tú, jovencito. ¿Estabas en el desfile? Qué bueno, porque aquí ya no hay nadie. Mira cómo se puso la avenida. Esto no es por casualidad: la ciudad lleva años acumulando descuidos. Toma esta escoba; la vas a necesitar.»
 

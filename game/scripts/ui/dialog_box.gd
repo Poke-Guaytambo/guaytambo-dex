@@ -1,6 +1,6 @@
 class_name DialogBox
-extends Control
-## Displays a conversation loaded from a JSON file, one page at a time.
+extends CanvasLayer
+## Displays a conversation loaded from a JSON file in a fixed screen layer.
 
 signal dialog_finished
 
@@ -12,6 +12,7 @@ const CHARACTERS_PER_SECOND := 36.0
 var _pages: Array[Dictionary] = []
 var _page_index: int = 0
 var _revealed_characters: float = 0.0
+var _player: Player
 
 @onready var _portrait: TextureRect = %Portrait
 @onready var _speaker: Label = %Speaker
@@ -24,8 +25,9 @@ func _ready() -> void:
 	set_process(false)
 
 
-## Opens a conversation. Returns false if one is already open or the data is invalid.
-func start_dialog(dialog_path: String) -> bool:
+## Opens a conversation and blocks the movement of the optional player until it ends.
+## Returns false if one is already open or the data is invalid.
+func start_dialog(dialog_path: String, player: Player = null) -> bool:
 	if is_open():
 		return false
 	var pages := _load_dialog(dialog_path)
@@ -33,6 +35,9 @@ func start_dialog(dialog_path: String) -> bool:
 		return false
 	_pages = pages
 	_page_index = 0
+	_player = player
+	if is_instance_valid(_player):
+		_player.set_can_move(false)
 	_show_page()
 	show()
 	return true
@@ -40,6 +45,10 @@ func start_dialog(dialog_path: String) -> bool:
 
 func is_open() -> bool:
 	return not _pages.is_empty()
+
+
+func _exit_tree() -> void:
+	_reset_dialog()
 
 
 func _process(delta: float) -> void:
@@ -82,11 +91,18 @@ func _finish_typing() -> void:
 
 
 func _close_dialog() -> void:
+	_reset_dialog()
+	dialog_finished.emit()
+
+
+func _reset_dialog() -> void:
 	hide()
 	set_process(false)
 	_pages.clear()
 	_page_index = 0
-	dialog_finished.emit()
+	if is_instance_valid(_player):
+		_player.set_can_move(true)
+	_player = null
 
 
 ## JSON files must be included in the non-resource filters when exporting the game.
