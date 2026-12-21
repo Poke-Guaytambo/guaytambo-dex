@@ -1,0 +1,110 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/tiny5_regular.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialog_portrait_placeholder.png" id="2_portrait"]
+
+[sub_resource type="Theme" id="Theme_dialog"]
+default_font = ExtResource("1_font")
+default_font_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.121569, 0.164706, 0.133333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.552941, 0.658824, 0.603922, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_portrait"]
+bg_color = Color(0.247059, 0.356863, 0.329412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.552941, 0.658824, 0.603922, 1)
+anti_aliasing = false
+
+[node name="DialogBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_dialog")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -72.0
+offset_right = 224.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="PortraitFrame" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 57.0
+offset_bottom = 57.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_portrait")
+
+[node name="Portrait" type="TextureRect" parent="Panel/PortraitFrame"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 49.0
+offset_bottom = 49.0
+mouse_filter = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Separator" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 8.0
+offset_right = 61.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.372549, 0.501961, 0.466667, 1)
+
+[node name="Speaker" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 8.0
+offset_right = 440.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.921569, 0.827451, 0.45098, 1)
+text = "Don Segundo"
+vertical_alignment = 1
+clip_text = true
+
+[node name="DialogText" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.941176, 0.941176, 0.941176, 1)
+theme_override_constants/line_spacing = 3
+text = "¡Hola, joven! ¿Estabas en el desfile?\nLa basura daña nuestra ciudad.\n¿Me acompañas a limpiar la avenida?"
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 3
