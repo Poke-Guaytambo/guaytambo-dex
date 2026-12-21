@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/overworld/player_placeholder.png" id="2_sheet"]
+[ext_resource type="Script" path="res://scripts/overworld/camera.gd" id="3_camera"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_down"]
 atlas = ExtResource("2_sheet")
@@ -146,3 +147,10 @@ offset = Vector2(0, -16)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_feet")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+zoom = Vector2(1, 1)
+position_smoothing_enabled = false
+editor_draw_limits = true
+script = ExtResource("3_camera")
