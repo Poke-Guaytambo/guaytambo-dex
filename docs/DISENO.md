@@ -237,7 +237,7 @@ Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben s
 |---|---|
 | game/ | Proyecto de Godot (escenas y scripts). |
 | game/assets/ | PNG y JSON ya exportados; Godot los usa desde aquí. |
-| art/templates/ | Archivos base de LibreSprite por tipo: personaje 16×32, tile 16×16, criatura de combate (96, 128 o 160), interfaz. |
+| art/templates/ | Archivos base de LibreSprite por tipo: personaje 32×32, tile 16×16, criatura de combate (96, 128 o 160), interfaz. |
 | art/sources/ | Archivos editables (.lsprite o .aseprite) de cada asset. |
 | art/palettes/ | Paleta global de 87 colores (.hex o .gpl) y, si hace falta, variantes por zona o clase. |
 | art/art_guide.md | Guía de arte: contorno, luz, nombres. Resume la sección 12. |
@@ -278,7 +278,7 @@ Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben s
 
 #### Lista de revisión del arte (para cada PR de arte)
 
-- Tamaño exacto según la plantilla (personajes 16×32, tiles 16×16, criaturas de combate 96, 128 o 160 según la sección 12).
+- Tamaño exacto según la plantilla (personajes 32×32, tiles 16×16, criaturas de combate 96, 128 o 160 según la sección 12).
 - Colores solo de la paleta de art/palettes/.
 - Nombres de animación iguales a los tags de LibreSprite y fotogramas completos según el contrato de animación.
 - Punto de origen (pivote) igual al de la plantilla.
@@ -914,7 +914,7 @@ Los consejos del bestiario son prácticos y comprobables (por ejemplo, qué se h
 | Elemento | Tamaño (píxeles) | Notas |
 |---|---|---|
 | Tile base | 16×16 | Una pantalla tiene 30×17 tiles. |
-| Protagonista y NPC | 16×32 | Origen en los pies. Dos cuerpos (masculino y femenino). |
+| Protagonista y NPC | 32×32 | Origen en los pies, personaje centrado y con 1 o 2 píxeles libres arriba. Dos cuerpos (masculino y femenino). La colisión es pequeña y va en los pies, así que pasa por puertas de 16. Antes era 16×32; pasó a 32×32 el 20/12/2026 por el boceto de la diseñadora. |
 | Fotograma de ataque del jugador | 48×48 | Incluye el arma. |
 | Hordas | 16×16 o 24×24 | Criatura vegetal: 32×32. |
 | Mutados especiales (en el mundo) | 32×32 | Una imagen y 2 fotogramas de reposo. |
@@ -982,7 +982,7 @@ Calles: la avenida Cevallos mide 12 tiles de ancho; una calle normal, de 6 a 8; 
 - PNG, tiras horizontales de fotogramas (spritesheets), sin escalar.
 - Nombres en inglés y snake_case: enemy_paper_walk_01.png, tileset_cevallos.png, icon_guaytambo_fresh.png.
 - Un tileset base compartido de unos 150 tiles y unos 60 tiles extra por sector.
-- Jambu: sprite de 16×32 y retrato de 48×48.
+- Jambu: sprite de 32×32 y retrato de 48×48.
 
 En la demo, el arte de las 7 hordas, el protagonista y la Avenida es el que pone el estándar: si no está listo, el equipo trabaja con placeholders (figuras simples) y se reemplazan después. Las medidas están en el apéndice F.
 
@@ -1470,7 +1470,7 @@ Medidas en la sección 12. Esta es la lista mínima que necesita la demo.
 |---|---|---|
 | Paleta | Paleta global de 87 colores | Líder de arte (semana 1) |
 | Protagonista | Versiones masculina y femenina: caminar, ataque (48×48), esquiva, defensa, daño, limpiar, derrota, vista de espaldas de combate (96×96) | Principal |
-| NPC | Don Segundo, Doña Rosita, Jambu (16×32 y retrato 48×48), ciudadanos del desfile | Apoyo |
+| NPC | Don Segundo, Doña Rosita, Jambu (32×32 y retrato 48×48), ciudadanos del desfile | Apoyo |
 | Hordas | Los 7 enemigos con caminar, ataque y derrota | Principal y programadores |
 | Mutados especiales y jefes | Gran Volante, Moho Rastrero, Hoja Alfa (96×96 o 128×128), Palomón Gris (128×128), Gran Moho (160×160, con dos fases) | Principal |
 | Tilesets | Base compartido (unos 150 tiles) más unos 60 por sector; edificios, puestos de mercado, kiosco, árboles, bancas, fuente, monumento de Montalvo | Principal |

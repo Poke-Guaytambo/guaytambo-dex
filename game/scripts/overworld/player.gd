@@ -3,7 +3,7 @@ extends CharacterBody2D
 ## Overworld player with 4-direction movement.
 ##
 ## Placeholder sprite sheet (`assets/overworld/player_placeholder.png`):
-## - 48x128 px sheet with 16x32 px frames, 3 columns: idle, step A and step B.
+## - 96x128 px sheet with 32x32 px frames, 3 columns: idle, step A and step B.
 ## - Rows in order: down, left, right, up.
 ## - Animations: `idle_<direction>` and `walk_<direction>` (down, left, right, up).
 ## The final art only has to replace the PNG, keeping this format.
