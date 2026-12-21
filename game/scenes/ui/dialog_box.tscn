@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/tiny5_regular.ttf" id="1_font"]
 [ext_resource type="Texture2D" path="res://assets/ui/dialog_portrait_placeholder.png" id="2_portrait"]
+[ext_resource type="Script" path="res://scripts/ui/dialog_box.gd" id="3_script"]
 
 [sub_resource type="Theme" id="Theme_dialog"]
 default_font = ExtResource("1_font")
@@ -34,6 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("Theme_dialog")
+script = ExtResource("3_script")
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1
@@ -108,3 +110,4 @@ text = "¡Hola, joven! ¿Estabas en el desfile?\nLa basura daña nuestra ciudad.
 autowrap_mode = 3
 clip_text = true
 max_lines_visible = 3
+visible_characters_behavior = 1

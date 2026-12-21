@@ -1,0 +1,22 @@
+[
+  {
+    "speaker": "Don Segundo",
+    "portrait": "res://assets/ui/dialog_portrait_placeholder.png",
+    "text": "¡Hola, joven! ¿Estabas en el desfile? Qué bueno que llegaste. La avenida necesita nuestra ayuda."
+  },
+  {
+    "speaker": "Don Segundo",
+    "portrait": "res://assets/ui/dialog_portrait_placeholder.png",
+    "text": "La basura daña las plantas y ensucia las calles.\nCada persona puede ayudar con pequeños cambios.\n¡Ambato merece recuperar su color!"
+  },
+  {
+    "speaker": "Jugador",
+    "portrait": "res://assets/ui/dialog_portrait_placeholder.png",
+    "text": "¡Claro, Don Segundo! ¿Por dónde empezamos? Quiero ayudar a mi ciudad y aprender cómo cuidarla mejor."
+  },
+  {
+    "speaker": "Don Segundo",
+    "portrait": "res://assets/ui/dialog_portrait_placeholder.png",
+    "text": "Empecemos por aquí. Recoge los residuos con cuidado y acompáñame. ¡Juntos podemos devolverle la alegría a Ambato!"
+  }
+]
