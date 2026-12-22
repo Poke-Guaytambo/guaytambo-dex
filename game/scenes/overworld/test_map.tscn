@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[node name="TestMap" type="Node2D"]
+
+[node name="Ground" type="ColorRect" parent="."]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.62, 0.78, 0.55, 1)
+
+[node name="Bush1" type="ColorRect" parent="."]
+offset_left = 112.0
+offset_top = 72.0
+offset_right = 128.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.22, 1)
+
+[node name="Bush2" type="ColorRect" parent="."]
+offset_left = 352.0
+offset_top = 88.0
+offset_right = 368.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.22, 1)
+
+[node name="Bush3" type="ColorRect" parent="."]
+offset_left = 136.0
+offset_top = 200.0
+offset_right = 152.0
+offset_bottom = 216.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.22, 1)
+
+[node name="Bush4" type="ColorRect" parent="."]
+offset_left = 344.0
+offset_top = 208.0
+offset_right = 360.0
+offset_bottom = 224.0
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.22, 1)
