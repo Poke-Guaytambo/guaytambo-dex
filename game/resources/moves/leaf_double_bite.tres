@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"leaf_double_bite"
+display_name = "Doble mordisco"
+power = 8
+accuracy = 100
+description = "Se acerca en zigzag y lanza dos mordiscos rápidos."
+use_message = "¡{user} usó Doble mordisco!"

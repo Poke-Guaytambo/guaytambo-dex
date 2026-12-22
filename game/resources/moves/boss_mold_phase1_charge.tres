@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"boss_mold_phase1_charge"
+display_name = "Embestida"
+power = 28
+accuracy = 100
+description = "Se abalanza sobre el oponente con todo su cuerpo."
+use_message = "¡{user} usó Embestida!"

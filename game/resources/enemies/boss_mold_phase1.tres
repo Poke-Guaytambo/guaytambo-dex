@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://resources/move_data.gd" id="2_move_data"]
+[ext_resource type="Resource" path="res://resources/moves/boss_mold_phase1_mass_spores.tres" id="3_move"]
+[ext_resource type="Resource" path="res://resources/moves/boss_mold_phase1_charge.tres" id="4_move"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"boss_mold_phase1"
+display_name = "Gran Moho"
+max_hp = 300
+damage = 28
+defense = 12
+speed = 0.0
+xp = 0
+shards_min = 0
+shards_max = 0
+moves = Array[ExtResource("2_move_data")]([ExtResource("3_move"), ExtResource("4_move")])

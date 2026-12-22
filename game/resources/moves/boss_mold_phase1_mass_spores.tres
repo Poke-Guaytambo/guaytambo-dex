@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"boss_mold_phase1_mass_spores"
+display_name = "Esporas masivas"
+power = 28
+accuracy = 100
+description = "Dispersa una gran cantidad de esporas."
+use_message = "¡{user} usó Esporas masivas!"

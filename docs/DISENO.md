@@ -1463,6 +1463,12 @@ Los niveles 1 y 4 se dibujan; el 2 y el 3 son recolores. Las habilidades de cada
 
 Las tablas de experiencia (sección 8.5) y de esquirlas (sección 8.8) son parte del balance. Valores objetivo de nivel: Avenida 1 a 2, Parque Cevallos 3 a 4, Parque Montalvo 5 a 6, Teófilo López 6 a 7, Mercado Modelo 7 a 8. Todos estos números se ajustan con pruebas; se guardan en archivos de datos para poder cambiarlos sin tocar el código.
 
+Los recursos de la demo usan estos valores iniciales cuando el diseño deja pendiente un valor individual.
+
+- Las hordas tienen defensa 0 y los mutados de combate por turnos, velocidad 0. Hongüelo conserva la velocidad de 50 px/s indicada en E.1. Su comportamiento estático se controla en la IA.
+- Los ataques usan como potencia inicial el daño base del enemigo correspondiente y una precisión del 100 %. Los multiplicadores, las probabilidades de elección y los estados alterados se aplican en los sistemas de combate.
+- Gran Moho utiliza los recursos `boss_mold_phase1.tres` y `boss_mold_phase2.tres`. La recompensa de 400 XP y 500 esquirlas se registra en la segunda fase para otorgarse una sola vez.
+
 ## Apéndice F: lista de arte de la demo
 
 Medidas en la sección 12. Esta es la lista mínima que necesita la demo.
