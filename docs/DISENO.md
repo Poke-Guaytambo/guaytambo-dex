@@ -29,11 +29,10 @@ Cómo se trabaja (ramas, pull requests, tablero): [CONTRIBUTING.md](../CONTRIBUT
 | Persona | Responsabilidad propia |
 |---|---|
 | Mateo | Aprueba los bocetos y lleva la publicación web. Programa y dibuja. |
-| Sebastián | Recibe e integra el arte de la diseñadora de apoyo. Programa y dibuja. |
-| Kerly | Recibe e integra el arte de la diseñadora principal. Programa y dibuja. |
+| Sebastián | Programa y dibuja. |
+| Kerly | Recibe e integra el arte de la diseñadora. Programa y dibuja. |
 | Santiago | Programa y dibuja. |
-| Diseñadora principal | La mayor parte del arte. |
-| Diseñadora de apoyo | Tareas cortas de arte, de forma ocasional. |
+| Tatiana Chicaiza (diseñadora) | Protagonista, tilesets y la mayor parte del arte. |
 
 No hay grupos fijos: los programadores rotan por todas las áreas. El reparto de cada semana está en el tablero.
 
@@ -47,7 +46,7 @@ Para qué. Promover la carrera de Ingeniería de Software de la FISEI en los col
 
 Meta inmediata. Entregar el 18 de enero de 2027 un primer avance jugable (la demo) de 60 a 90 minutos, que se ejecuta en el navegador. Incluye 5 sectores del centro, el combate híbrido, la limpieza con índice de restauración, la economía, el inventario, dos tiendas, misiones, un subjefe, un jefe final y las primeras tarjetas de conocimiento verificadas. Las clases, los demás sectores, el audio y los compañeros equipables quedan para fases siguientes, pero todo el juego ya está diseñado en este documento para que las fases futuras no obliguen a rehacer lo anterior.
 
-Equipo. 4 programadores y 2 diseñadoras (una con más carga y otra de apoyo). Puede sumarse un programador más adelante.
+Equipo. 4 programadores y 1 diseñadora. Puede sumarse un programador más adelante.
 
 ### Cómo leer este documento
 
@@ -171,7 +170,7 @@ El plan original tenía un equipo de 3 personas, cuatro zonas y un combate por t
 - Ciclo de una semana con reunión semanal.
 - Tareas asignadas por semana, no todas de una vez, porque el plan cambia y así nadie queda bloqueado.
 - Responsables por área, con dueños claros y revisiones cruzadas.
-- Las diseñadoras no usan GitHub: entregan por Drive y un programador incorpora su arte.
+- La diseñadora no usa GitHub: entrega por Drive y un programador incorpora su arte.
 
 ### 6.2 Tablero
 
@@ -221,7 +220,7 @@ Una reunión de 45 minutos, siempre el mismo día y hora, con esta agenda:
 
 ### 6.7 Flujo del arte y de integración
 
-Las diseñadoras no usan GitHub, Git ni Godot: dibujan en LibreSprite, reciben sus pedidos en un documento y entregan por una carpeta compartida de Drive. Kerly recibe lo de la diseñadora principal y Sebastián lo de la de apoyo; ellos suben el arte al repositorio y mueven las tarjetas. Mateo aprueba los bocetos.
+La diseñadora no usa GitHub, Git ni Godot: dibuja en LibreSprite, recibe sus pedidos en un documento y entrega por una carpeta compartida de Drive. Kerly recibe su arte, lo sube al repositorio y mueve las tarjetas. Mateo aprueba los bocetos.
 
 | Carpeta de Drive | Para qué |
 |---|---|
@@ -304,7 +303,7 @@ Pedido de arte (issue) → boceto aprobado → fotogramas en LibreSprite con tag
 
 - Programadores: crear una cuenta de GitHub y enviar el usuario al coordinador para ser invitado a la organización.
 - Programadores: instalar Godot 4.7.2 estable (versión estándar), instalar Git y clonar el repositorio.
-- Diseñadoras: instalar LibreSprite (gratuito) y abrir la carpeta de Drive que se les comparta. No necesitan GitHub.
+- Diseñadora: instalar LibreSprite (gratuito) y abrir la carpeta de Drive que se le comparta. No necesita GitHub.
 - Leer las secciones 1, 2, 3 y 7 de este documento, y las que correspondan a tu rol.
 - Abrir «Mis tareas» en el tablero y empezar por lo que está en «Listo».
 
@@ -966,9 +965,8 @@ Calles: la avenida Cevallos mide 12 tiles de ancho; una calle normal, de 6 a 8; 
 
 | Quién | Responsable de |
 |---|---|
-| Diseñadora principal | Protagonista, tilesets, jefes, mutados especiales y mapa del menú. |
-| Diseñadora de apoyo | Don Segundo, Doña Rosita, Jambu y medallas. |
-| Los 4 programadores | Íconos, objetos del escenario, interfaz, fondos y parte de los enemigos (unas 5 o 6 horas cada uno). |
+| Diseñadora | Protagonista, tilesets, jefes, mutados especiales y mapa del menú. |
+| Los 4 programadores | Don Segundo, Doña Rosita, Jambu, medallas, íconos, objetos del escenario, interfaz, fondos y parte de los enemigos (el reparto de cada semana está en el tablero). |
 
 ### 12.4 Calendario del arte para la demo
 
@@ -1135,9 +1133,9 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 
 | Recurso | Cantidad | Detalle |
 |---|---|---|
-| Integrantes | 6 | 4 programadores y 2 diseñadoras; puede sumarse un programador. |
+| Integrantes | 5 | 4 programadores y 1 diseñadora; puede sumarse un programador. |
 | Programadores | 4 | Rotan por todas las áreas y también dibujan. |
-| Diseñadoras gráficas | 2 | Solo arte, sin GitHub; una principal y otra de apoyo. |
+| Diseñadora gráfica | 1 | Solo arte, sin GitHub. |
 | Horas por persona | 5 mínimas, 8 base | Se planifica al 70 %. |
 | Capacidad semanal estimada | Unas 32 horas de programación | Se ajusta cuando se confirmen personas y horas. |
 
@@ -1157,7 +1155,7 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 | Sistemas | Inventario, economía, tiendas, guardado y misiones | 60 a 80 |
 | Interfaz | Menús, diálogos y mapa | 40 a 50 |
 | Contenido | Diálogos, tarjetas, bestiario y balance | 40 a 50 |
-| Arte | Tilesets, personajes, hordas, jefes, íconos y marcos | Diseñadoras y programadores |
+| Arte | Tilesets, personajes, hordas, jefes, íconos y marcos | Diseñadora y programadores |
 | Integración y pruebas | Web, revisión y pruebas con jugadores | 30 a 40 |
 
 Son cifras de referencia, no compromisos. Se afinan cuando se confirmen los integrantes.
@@ -1199,8 +1197,8 @@ Una vez la demo está estable, se hacen pruebas con 5 a 10 estudiantes ajenos al
 
 ### 18.1 Supuestos
 
-- Participan 4 programadores y 2 diseñadoras, con unas 8 horas por semana (mínimo de 5).
-- Las dos diseñadoras entregan arte con una semana de adelanto.
+- Participan 4 programadores y 1 diseñadora, con unas 8 horas por semana (mínimo de 5).
+- La diseñadora y los programadores que dibujan entregan arte con una semana de adelanto.
 - Godot 4.7.2 exporta a la web con rendimiento aceptable (se verifica en la semana 1).
 - El repositorio y las reglas de ramas se mantienen como están.
 - Se puede acceder a fuentes confiables (municipio, bibliotecas, historiadores) para las tarjetas.
@@ -1479,13 +1477,13 @@ Medidas en la sección 12. Esta es la lista mínima que necesita la demo.
 |---|---|---|
 | Paleta | Paleta global de 87 colores | Líder de arte (semana 1) |
 | Protagonista | Versiones masculina y femenina: caminar, ataque (48×48), esquiva, defensa, daño, limpiar, derrota, vista de espaldas de combate (96×96) | Principal |
-| NPC | Don Segundo, Doña Rosita, Jambu (32×32 y retrato 48×48), ciudadanos del desfile | Apoyo |
+| NPC | Don Segundo, Doña Rosita, Jambu (32×32 y retrato 48×48), ciudadanos del desfile | Programadores |
 | Hordas | Los 7 enemigos con caminar, ataque y derrota | Principal y programadores |
 | Mutados especiales y jefes | Gran Volante, Moho Rastrero, Hoja Alfa (96×96 o 128×128), Palomón Gris (128×128), Gran Moho (160×160, con dos fases) | Principal |
 | Tilesets | Base compartido (unos 150 tiles) más unos 60 por sector; edificios, puestos de mercado, kiosco, árboles, bancas, fuente, monumento de Montalvo | Principal |
 | Objetos del escenario | Residuos, manchas, focos, restaurables, carros alegóricos | Programadores |
 | Fondos de combate | Calle, parque y mercado (480×270) | Programadores |
-| Interfaz | Cuadro de diálogo, barras, marcos de menú, íconos de estado y de objetos, medallas | Programadores y apoyo |
+| Interfaz | Cuadro de diálogo, barras, marcos de menú, íconos de estado y de objetos, medallas | Programadores |
 | Mapa del menú | Ilustración de 480×270 con 10 nodos y versión gris y color | Principal |
 | Ilustraciones de guía | Una por sector (128×80) | Por asignar |
 
