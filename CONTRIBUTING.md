@@ -41,7 +41,7 @@ Lo mismo vale para los estados y los ids del código (por ejemplo `PENDING`, `IN
 ## Arte
 
 - **Programadores:** las tareas `art:` a tu nombre las dibujas tú y van en tu pull request.
-- **Diseñadoras:** no usan GitHub; entregan en una carpeta de Drive. Kerly recibe lo de la diseñadora principal y Sebastián lo de la de apoyo. Mateo aprueba los bocetos.
+- **Diseñadora (Tatiana):** no usa GitHub; entrega en una carpeta de Drive y Kerly recibe su arte. Mateo aprueba los bocetos.
 
 ## Cada semana
 
