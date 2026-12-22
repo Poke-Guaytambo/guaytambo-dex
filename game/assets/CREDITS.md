@@ -9,3 +9,5 @@ Registra cada uno aquí en el mismo PR que lo agrega.
 | `overworld/player_placeholder.png` | Equipo Poke-Guaytambo | Propio | — | Sprite provisional del jugador (overworld) |
 | `battle/plastic_golem_placeholder.png` | Equipo Poke-Guaytambo | Propio | — | Sprite provisional de combate de Plasti-Gólem |
 | `battle/toxic_weed_placeholder.png` | Equipo Poke-Guaytambo | Propio | — | Sprite provisional de combate de Maleza Tóxica |
+| `fonts/tiny5_regular.ttf` | The Tiny5 Project Authors (Stefan Schmidt) | SIL Open Font License 1.1 (`fonts/tiny5_license.txt`) | https://github.com/Gissio/font_Tiny5/tree/807b9d0a7ba5764e1bcc7aa727c0309a0fd901ff | Tipografía de 8 px del cuadro de diálogo |
+| `ui/dialog_portrait_placeholder.png` | Equipo Poke-Guaytambo | Propio | — | Retrato genérico provisional de diálogo (48 × 48 px) |
