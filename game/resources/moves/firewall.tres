@@ -6,7 +6,6 @@
 script = ExtResource("1_017fa")
 id = &"firewall"
 display_name = "Cortafuegos"
-type = 2
 power = 30
 accuracy = 75
 description = "Frena las quemas con una barrera. Potente, pero puede fallar."

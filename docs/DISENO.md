@@ -1024,6 +1024,7 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 
 - El proyecto de Godot está en la carpeta game/; la documentación está en docs/.
 - Recursos de datos (.tres): criaturas, ataques, objetos, recetas, enemigos y sectores son archivos de datos. Añadir contenido es crear un archivo, no tocar código.
+- El recurso `EnemyData` (`resources/enemy_data.gd`) define las estadísticas, recompensas y ataques de los enemigos de ambos modos de combate. Los datos se guardan en `resources/enemies/` y referencian ataques `MoveData` de `resources/moves/`. Los recursos `CreatureData` del prototipo se conservan sin el campo de tipo, al igual que `MoveData`.
 - Escenas por sector: cada sector es una escena y se conecta con una tabla de salidas por identificador.
 - Señales para comunicar sistemas sin acoplarlos.
 - Autoloads (singleton): GameState, QuestManager, Inventory, Economy, Restoration y Save.

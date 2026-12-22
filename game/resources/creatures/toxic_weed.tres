@@ -12,5 +12,4 @@ id = &"toxic_weed"
 display_name = "Maleza Tóxica"
 sprite = ExtResource("5_1pht8")
 max_hp = 130
-type = 1
 moves = Array[ExtResource("1_dbqjm")]([ExtResource("2_xq11b"), ExtResource("3_x2tbn")])

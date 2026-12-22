@@ -5,7 +5,6 @@ extends Resource
 ## Same as the file name.
 @export var id: StringName = &""
 @export var display_name: String = ""
-@export var type: TypeChart.MoveType = TypeChart.MoveType.POLLUTION
 @export_range(1, 100) var power: int = 10
 ## Hit chance in %.
 @export_range(1, 100) var accuracy: int = 100

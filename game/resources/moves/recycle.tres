@@ -6,8 +6,7 @@
 script = ExtResource("1_1or88")
 id = &"recycle"
 display_name = "Reciclar"
-type = 0
 power = 20
 accuracy = 95
-description = "Separa y recupera los residuos. Muy efectivo contra el plástico."
+description = "Separa y recupera los residuos."
 use_message = "¡{user} usó Reciclar!"
