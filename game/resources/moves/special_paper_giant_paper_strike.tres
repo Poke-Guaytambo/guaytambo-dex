@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"special_paper_giant_paper_strike"
+display_name = "Golpe de papel"
+power = 14
+accuracy = 100
+description = "Golpea al oponente con sus hojas endurecidas."
+use_message = "¡{user} usó Golpe de papel!"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://resources/move_data.gd" id="2_move_data"]
+[ext_resource type="Resource" path="res://resources/moves/paper_charge.tres" id="3_move"]
+
+[resource]
+script = ExtResource("1_enemy")
+id = &"paper"
+display_name = "Volante Rabioso"
+max_hp = 25
+damage = 8
+defense = 0
+speed = 80.0
+xp = 4
+shards_min = 3
+shards_max = 5
+moves = Array[ExtResource("2_move_data")]([ExtResource("3_move")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"boss_pigeon_coo"
+display_name = "Arrullo"
+power = 22
+accuracy = 100
+description = "Emite un arrullo que aturde al oponente durante un turno."
+use_message = "¡{user} usó Arrullo!"

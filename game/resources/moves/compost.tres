@@ -6,8 +6,7 @@
 script = ExtResource("1_h30wa")
 id = &"compost"
 display_name = "Compostaje"
-type = 3
 power = 20
 accuracy = 95
-description = "Convierte los restos en abono. Muy efectivo contra lo orgánico."
+description = "Convierte los restos en abono."
 use_message = "¡{user} usó Compostaje!"

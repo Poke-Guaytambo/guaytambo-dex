@@ -6,8 +6,7 @@
 script = ExtResource("1_ugv0e")
 id = &"uv_filter"
 display_name = "Filtro UV"
-type = 1
 power = 25
 accuracy = 85
-description = "Purifica con luz ultravioleta. Muy efectivo contra los químicos."
+description = "Purifica con luz ultravioleta."
 use_message = "¡{user} usó Filtro UV!"

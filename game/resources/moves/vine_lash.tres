@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MoveData" format=3]
+
+[ext_resource type="Script" path="res://resources/move_data.gd" id="1_move"]
+
+[resource]
+script = ExtResource("1_move")
+id = &"vine_lash"
+display_name = "Látigo de zarcillos"
+power = 12
+accuracy = 100
+description = "Extiende un zarcillo a 40 píxeles y golpea en línea recta."
+use_message = "¡{user} usó Látigo de zarcillos!"
