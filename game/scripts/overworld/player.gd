@@ -16,6 +16,11 @@ extends CharacterBody2D
 ## - `facing_direction`: unit vector (UP, DOWN, LEFT or RIGHT) with the last
 ##   direction the character looked at. Used by the interaction system.
 ## - `set_can_move(value)`: blocks or resumes movement (dialogs and combat).
+## - `take_damage(amount, source_position)`: hit from an enemy.
+## - `damaged(amount)`: signal for whoever keeps the player's health.
+
+## Emitted with the damage actually taken (after defending).
+signal damaged(amount: float)
 
 const SPEED := 60.0
 
@@ -42,14 +47,19 @@ var _movement_enabled := true
 var _last_action: StringName = &""
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _combat: PlayerCombat = $Combat
 
 
 func _ready() -> void:
 	_sprite.play("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direction := _read_direction()
+
+	if _movement_enabled and _combat.update(delta, direction):
+		move_and_slide()
+		return
 
 	if not _movement_enabled or direction == Vector2.ZERO:
 		velocity = Vector2.ZERO
@@ -59,7 +69,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * SPEED
 	move_and_slide()
 	facing_direction = direction
-	_change_animation("walk_%s" % ANIMATION_SUFFIXES[direction])
+	play_animation("walk_%s" % ANIMATION_SUFFIXES[direction])
 
 
 ## Allows or blocks movement. When blocked the character stops and goes back
@@ -68,7 +78,20 @@ func set_can_move(value: bool) -> void:
 	_movement_enabled = value
 	if not _movement_enabled:
 		velocity = Vector2.ZERO
+		_combat.cancel()
 		_play_idle()
+
+
+## Ignored while invulnerable or while another system has control.
+func take_damage(amount: float, source_position: Vector2) -> void:
+	if _movement_enabled:
+		_combat.take_damage(amount, source_position)
+
+
+func play_animation(animation_name: StringName) -> void:
+	if _sprite == null or _sprite.animation == animation_name:
+		return
+	_sprite.play(animation_name)
 
 
 func _read_direction() -> Vector2:
@@ -89,10 +112,4 @@ func _read_direction() -> Vector2:
 
 
 func _play_idle() -> void:
-	_change_animation("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
-
-
-func _change_animation(animation_name: StringName) -> void:
-	if _sprite == null or _sprite.animation == animation_name:
-		return
-	_sprite.play(animation_name)
+	play_animation("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
