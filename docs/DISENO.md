@@ -1024,6 +1024,7 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 
 - El proyecto de Godot está en la carpeta game/; la documentación está en docs/.
 - Recursos de datos (.tres): criaturas, ataques, objetos, recetas, enemigos y sectores son archivos de datos. Añadir contenido es crear un archivo, no tocar código.
+- Las hordas de tiempo real heredan de `scenes/enemies/enemy_base.tscn`. Cada instancia recibe un recurso `EnemyData` y una referencia al jugador. La base gestiona la IA, admite los golpes del jugador en la capa física 3 y emite `defeated` con los datos y la posición al morir. Cada enemigo define su propio ataque.
 - El recurso `EnemyData` (`resources/enemy_data.gd`) define las estadísticas, recompensas y ataques de los enemigos de ambos modos de combate. Los datos se guardan en `resources/enemies/` y referencian ataques `MoveData` de `resources/moves/`. Los recursos `CreatureData` del prototipo se conservan sin el campo de tipo, al igual que `MoveData`.
 - Escenas por sector: cada sector es una escena y se conecta con una tabla de salidas por identificador.
 - Señales para comunicar sistemas sin acoplarlos.
