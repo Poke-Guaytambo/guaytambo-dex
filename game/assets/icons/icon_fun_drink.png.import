@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c08swplml2yy7"
-path="res://.godot/imported/icon_blackberry_juice.png-e7e8a72c98bd036ef3d2e584b540d61c.ctex"
+uid="uid://bl47xjwxyyu60"
+path="res://.godot/imported/icon_fun_drink.png-fab28488d39c0ef569169dcb2f2a1d23.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/icons/icon_blackberry_juice.png"
-dest_files=["res://.godot/imported/icon_blackberry_juice.png-e7e8a72c98bd036ef3d2e584b540d61c.ctex"]
+source_file="res://assets/icons/icon_fun_drink.png"
+dest_files=["res://.godot/imported/icon_fun_drink.png-fab28488d39c0ef569169dcb2f2a1d23.ctex"]
 
 [params]
 

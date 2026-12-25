@@ -621,7 +621,7 @@ Las tiendas desbloquean su catálogo poco a poco al limpiar su sector; no ofrece
 | Parque limpio al | Se desbloquea |
 |---|---|
 | 0 % | Guaytambo fresco, Empanada de viento, Semillas de restauración |
-| 25 % | Jugo de mora, Pan de Ambato, Cápsula básica |
+| 25 % | Bebida divertida, Pan de Ambato, Cápsula básica |
 | 50 % | Guaytambo maduro, Llapingachos, Guantes de trabajo |
 | 75 % | Mascarilla básica, Botas de goma, Escoba de cerdas firmes (+10 % de eficacia), Cápsula reforzada |
 | 100 % | Paquete de 3 Guaytambos con descuento y una tarjeta de conocimiento |
@@ -1328,7 +1328,7 @@ Todo objeto tiene una razón de existir. Los precios son «compra / venta» en E
 | Guaytambo maduro | +80 de vida. Naranja rosado. | Kiosco (50 %), Jambu, Taller | 50 / 20 |
 | Guaytambo dorado | +200 de vida. Amarillo dorado. | Logro «Sin una mancha» y Taller (especial) | — / 100 |
 | Empanada de viento | +25 de vida y +10 % de velocidad durante 3 minutos. | Kiosco | 30 / 12 |
-| Jugo de mora | +25 de energía. | Kiosco (25 %) | 25 / 10 |
+| Bebida divertida | +25 de energía. | Kiosco (25 %) | 25 / 10 |
 | Llapingachos | +50 de vida y +10 % de defensa durante 5 minutos. | Kiosco (50 %), misión «Puestos a salvo» | 60 / 25 |
 | Pan de Ambato | +20 de vida y +20 de energía. | Kiosco (25 %) | 35 / 14 |
 | Chochos con tostado | +10 % de poder durante 5 minutos. | Jambu (50 %) | 45 / 18 |
