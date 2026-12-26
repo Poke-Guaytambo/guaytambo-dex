@@ -461,7 +461,7 @@ Se usa contra hordas y enemigos básicos, que aparecen poco a poco en el camino.
 
 | Enemigo | Comportamiento |
 |---|---|
-| Volante Rabioso (papel mutado) | Embiste 48 px cada 1,5 s. |
+| Volante Rabioso (papel mutado) | Embiste 48 px cada 1,8 s. |
 | Basurín (residuo animado) | Lento; golpea en arco. |
 | Hongüelo (hongo pequeño) | Estático; lanza una nube de esporas de 24 px de radio cada 3 s que causa el estado Esporas. |
 | Hojabrava (hoja mutada) | Veloz, en zigzag, con dos mordiscos rápidos. |
@@ -469,7 +469,7 @@ Se usa contra hordas y enemigos básicos, que aparecen poco a poco en el camino.
 | Palomín (paloma pequeña) | Vuela en círculo y pica en picada. |
 | Plumón (pluma mutada) | Mantiene 80 px de distancia y dispara un proyectil recto cada 2 s. |
 
-La arena `scenes/tests/enemy_test.tscn` se ejecuta con **F6** en Godot y muestra la vida y el estado del Volante Rabioso y el daño recibido por el jugador. El Volante fija la dirección al empezar el aviso, embiste 48 px en 0,2 s si el trayecto está libre y deja un residuo visible al morir. Al ejecutar en secuencia el aviso de 0,4 s, la embestida y la recuperación de 1,2 s, la cadencia mínima efectiva es de unos 1,8 s frente a los 1,5 s de la tabla.
+La arena `scenes/tests/enemy_test.tscn` se ejecuta con **F6** en Godot y muestra la vida y el estado del Volante Rabioso y el daño recibido por el jugador. El Volante fija la dirección al empezar el aviso, embiste 48 px en 0,2 s si el trayecto está libre y deja un residuo visible al morir.
 
 #### Oleadas
 
