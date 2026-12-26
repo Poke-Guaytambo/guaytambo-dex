@@ -461,13 +461,15 @@ Se usa contra hordas y enemigos básicos, que aparecen poco a poco en el camino.
 
 | Enemigo | Comportamiento |
 |---|---|
-| Volante Rabioso (papel mutado) | Embiste 48 px cada 1,5 s. |
+| Volante Rabioso (papel mutado) | Embiste 48 px cada 1,8 s. |
 | Basurín (residuo animado) | Lento; golpea en arco. |
 | Hongüelo (hongo pequeño) | Estático; lanza una nube de esporas de 24 px de radio cada 3 s que causa el estado Esporas. |
 | Hojabrava (hoja mutada) | Veloz, en zigzag, con dos mordiscos rápidos. |
 | Zarcillo Voraz (criatura vegetal) | Fijo; látigo en línea de 40 px. |
 | Palomín (paloma pequeña) | Vuela en círculo y pica en picada. |
 | Plumón (pluma mutada) | Mantiene 80 px de distancia y dispara un proyectil recto cada 2 s. |
+
+La arena `scenes/tests/enemy_test.tscn` se ejecuta con **F6** en Godot y muestra la vida y el estado del Volante Rabioso y el daño recibido por el jugador. El Volante fija la dirección al empezar el aviso, embiste 48 px en 0,2 s si el trayecto está libre y deja un residuo visible al morir.
 
 #### Oleadas
 
@@ -1024,6 +1026,7 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 
 - El proyecto de Godot está en la carpeta game/; la documentación está en docs/.
 - Recursos de datos (.tres): criaturas, ataques, objetos, recetas, enemigos y sectores son archivos de datos. Añadir contenido es crear un archivo, no tocar código.
+- Las hordas de tiempo real heredan de `scenes/enemies/enemy_base.tscn`. Cada instancia recibe un recurso `EnemyData` y una referencia al jugador. La base gestiona la IA, admite los golpes del jugador en la capa física 3 y emite `defeated` con los datos y la posición al morir. Cada enemigo define su propio ataque.
 - El recurso `EnemyData` (`resources/enemy_data.gd`) define las estadísticas, recompensas y ataques de los enemigos de ambos modos de combate. Los datos se guardan en `resources/enemies/` y referencian ataques `MoveData` de `resources/moves/`. Los recursos `CreatureData` del prototipo se conservan sin el campo de tipo, al igual que `MoveData`.
 - Escenas por sector: cada sector es una escena y se conecta con una tabla de salidas por identificador.
 - Señales para comunicar sistemas sin acoplarlos.

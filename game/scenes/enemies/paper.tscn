@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_base.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/enemies/paper.gd" id="2_paper"]
+[ext_resource type="Resource" path="res://resources/enemies/paper.tres" id="3_data"]
+
+[node name="Paper" instance=ExtResource("1_base")]
+script = ExtResource("2_paper")
+data = ExtResource("3_data")
+
+[node name="Sheet" type="Polygon2D" parent="Visuals" index="0"]
+color = Color(1, 0.96, 0.79, 1)
+polygon = PackedVector2Array(-8, -19, 3, -19, 8, -14, 8, -4, -8, -4)
+
+[node name="Ink" type="Polygon2D" parent="Visuals" index="1"]
+color = Color(0.28, 0.22, 0.26, 1)
+polygon = PackedVector2Array(-5, -14, 0, -13, 5, -14, 5, -11, 0, -10, -5, -11)
+
+[node name="ChargeCast" type="ShapeCast2D" parent="." index="2"]
+enabled = false
+collision_mask = 2
+
+[connection signal="defeated" from="." to="." method="_drop_residue"]
