@@ -48,10 +48,19 @@ var _last_action: StringName = &""
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _combat: PlayerCombat = $Combat
+@onready var _interaction_ray: RayCast2D = $InteractionRay
 
 
 func _ready() -> void:
 	_sprite.play("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
+	_update_interaction_ray()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed(&"interact") or not _movement_enabled:
+		return
+	get_viewport().set_input_as_handled()
+	try_interact()
 
 
 func _physics_process(delta: float) -> void:
@@ -69,6 +78,7 @@ func _physics_process(delta: float) -> void:
 	velocity = direction * SPEED
 	move_and_slide()
 	facing_direction = direction
+	_update_interaction_ray()
 	play_animation("walk_%s" % ANIMATION_SUFFIXES[direction])
 
 
@@ -80,6 +90,22 @@ func set_can_move(value: bool) -> void:
 		velocity = Vector2.ZERO
 		_combat.cancel()
 		_play_idle()
+
+
+## Tries to interact with the object directly in front of the player.
+## Returns true when an Interactable received the interaction.
+func try_interact() -> bool:
+	if not _movement_enabled:
+		return false
+	_update_interaction_ray()
+	_interaction_ray.force_raycast_update()
+	if not _interaction_ray.is_colliding():
+		return false
+	var target := _interaction_ray.get_collider()
+	if not target.has_method(&"interact"):
+		return false
+	target.interact(self)
+	return true
 
 
 ## Ignored while invulnerable or while another system has control.
@@ -113,3 +139,9 @@ func _read_direction() -> Vector2:
 
 func _play_idle() -> void:
 	play_animation("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
+
+
+func _update_interaction_ray() -> void:
+	if _interaction_ray == null:
+		return
+	_interaction_ray.target_position = facing_direction * 16.0

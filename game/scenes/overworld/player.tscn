@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/player.gd" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/overworld/player_placeholder.png" id="2_sheet"]
@@ -56,6 +56,9 @@ region = Rect2(64, 96, 32, 32)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
 radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interaction"]
+size = Vector2(16, 4)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_player"]
 animations = [{
@@ -208,6 +211,12 @@ shape = SubResource("CircleShape2D_feet")
 
 [node name="Combat" type="Node2D" parent="."]
 script = ExtResource("4_combat")
+
+[node name="InteractionRay" type="RayCast2D" parent="."]
+collision_mask = 4
+target_position = Vector2(0, 16)
+collide_with_areas = true
+collide_with_bodies = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
 process_callback = 0
