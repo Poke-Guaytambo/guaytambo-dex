@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"guaytambo_ripe"
+display_name = "Guaytambo maduro"
+description = "Naranja rosado y muy dulce. Recupera 80 de vida."
+category = 3
+buy_price = 50
+sell_price = 20
+health = 80

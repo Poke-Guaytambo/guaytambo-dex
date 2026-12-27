@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"wind_empanada"
+display_name = "Empanada de viento"
+description = "Recupera 25 de vida y da +10 % de velocidad durante 3 minutos."
+category = 3
+buy_price = 30
+sell_price = 12
+health = 25
+speed_bonus = 0.1
+speed_bonus_time = 180.0
