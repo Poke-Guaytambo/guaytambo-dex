@@ -13,6 +13,7 @@ func _ready() -> void:
 	_test_game_state()
 	_test_quest_manager()
 	_test_inventory()
+	_test_items()
 	_test_economy()
 	_test_restoration()
 	_test_save_manager()
@@ -78,6 +79,31 @@ func _test_inventory() -> void:
 		"inventory_changed(paper_pulp, 4)",
 		"inventory_changed(paper_pulp, 0)",
 	])
+
+
+func _test_items() -> void:
+	_section("Items")
+	Inventory.add(&"guaytambo_ripe", 98)
+	Inventory.add(&"guaytambo_ripe", 4)
+	_check("stack limit", Inventory.count(&"guaytambo_ripe"), 99)
+	_check("excess sold at 50 %", Economy.shards, 30)
+	Inventory.add(&"fun_drink")
+	Inventory.add(&"guaytambo_fresh")
+	var names: Array[String] = []
+	for item in Inventory.get_items(ItemData.Category.CONSUMABLE):
+		names.append(item.display_name)
+	_check("sorted by name", ", ".join(names), "Bebida divertida, Guaytambo fresco, Guaytambo maduro")
+	_check("other categories are empty", Inventory.get_items(ItemData.Category.WEAPON).size(), 0)
+	_check("new items fill the quick slots", ", ".join(Inventory.quick_slots), "guaytambo_ripe, fun_drink, guaytambo_fresh")
+	_check("move to another slot", Inventory.set_quick_slot(2, &"fun_drink"), true)
+	_check("slots are swapped", ", ".join(Inventory.quick_slots), "guaytambo_ripe, guaytambo_fresh, fun_drink")
+	_check("unknown item in slot", Inventory.set_quick_slot(1, &"unknown"), false)
+	_check("use quick slot", Inventory.use_quick_slot(2), true)
+	_check("use with none left", Inventory.use_quick_slot(2), false)
+	_check("empty stack frees its slot", Inventory.quick_slots[2], &"")
+	Inventory.reset()
+	_check("use empty slot", Inventory.use_quick_slot(0), false)
+	Economy.reset()
 
 
 func _test_economy() -> void:

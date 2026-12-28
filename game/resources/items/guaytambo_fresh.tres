@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://resources/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"guaytambo_fresh"
+display_name = "Guaytambo fresco"
+description = "Fruta parecida al durazno, verde claro. Recupera 30 de vida."
+category = 3
+buy_price = 20
+sell_price = 8
+health = 30

@@ -45,16 +45,20 @@ var facing_direction: Vector2 = Vector2.DOWN
 
 var _movement_enabled := true
 var _last_action: StringName = &""
+var _speed_bonus := 0.0
+var _speed_bonus_left := 0.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _combat: PlayerCombat = $Combat
 
 
 func _ready() -> void:
+	Inventory.item_used.connect(_on_item_used)
 	_sprite.play("idle_%s" % ANIMATION_SUFFIXES[facing_direction])
 
 
 func _physics_process(delta: float) -> void:
+	_speed_bonus_left = maxf(_speed_bonus_left - delta, 0.0)
 	var direction := _read_direction()
 
 	if _movement_enabled and _combat.update(delta, direction):
@@ -66,10 +70,15 @@ func _physics_process(delta: float) -> void:
 		_play_idle()
 		return
 
-	velocity = direction * SPEED
+	velocity = direction * get_speed()
 	move_and_slide()
 	facing_direction = direction
 	play_animation("walk_%s" % ANIMATION_SUFFIXES[direction])
+
+
+## Walking speed with the bonus of the last consumable, if it is still active.
+func get_speed() -> float:
+	return SPEED * (1.0 + _speed_bonus) if _speed_bonus_left > 0.0 else SPEED
 
 
 ## Allows or blocks movement. When blocked the character stops and goes back
@@ -92,6 +101,14 @@ func play_animation(animation_name: StringName) -> void:
 	if _sprite == null or _sprite.animation == animation_name:
 		return
 	_sprite.play(animation_name)
+
+
+## shortcut: the bonus is lost if the player node is recreated (sector change).
+## Move it to the player stats once issue #42 adds them.
+func _on_item_used(item: ItemData) -> void:
+	if item.speed_bonus > 0.0:
+		_speed_bonus = item.speed_bonus
+		_speed_bonus_left = item.speed_bonus_time
 
 
 func _read_direction() -> Vector2:
