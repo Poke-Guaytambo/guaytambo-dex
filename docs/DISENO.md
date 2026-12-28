@@ -596,6 +596,7 @@ La economía usa cuatro recursos, cada uno con un solo papel, para no tener mone
 | Esquirlas Primordiales | Jefe de distrito (1 a 2) y logros del distrito | Mejora al nivel 4, recetas especiales y desbloqueos | No | 1 se ganan; 2 se gastan |
 
 - La moneda no ocupa espacio en el inventario; se muestra fija en una esquina.
+- Los Fragmentos de Mutación y las Esquirlas Primordiales no cuentan entre los 14 materiales: no salen de residuos ni se venden. Se guardan en la pestaña Materiales (apéndice B).
 - Las esquirlas sueltas se recogen solas; los materiales se obtienen recogiendo el residuo.
 - Ingresos aproximados en esquirlas: enemigo de horda 3 a 8; mutado especial 40 a 80; subjefe 200; jefe 500; residuo 2; mancha 5; foco 30.
 
@@ -605,14 +606,16 @@ El inventario se divide en 7 pestañas: Armas, Herramientas, Equipamiento, Consu
 
 | Regla | Valor |
 |---|---|
-| Consumibles y materiales | Pilas de 99, sin límite de casillas. |
+| Consumibles y materiales | Se apilan. Cada objeto tiene su tamaño de pila y su máximo de pilas (apéndice A.4). |
 | Armas, herramientas, equipo, planos y coleccionables | Únicos: no se apilan. |
 | Objetos de misión | No se pueden descartar. |
-| Exceso por encima de 99 | Se vende solo al 50 % del valor, en lugar de perderse. |
+| Inventario lleno | Lo que no cabe no se vende: se queda en el suelo con el aviso «Inventario lleno», la tienda no deja comprar más y las recompensas caen al suelo. |
 | Esquirlas | Máximo de 99.999. |
 | Equipado activo | 1 arma y 1 herramienta. La tecla Q cambia entre las herramientas que se tengan. |
 | Acceso rápido | 3 casillas de consumibles (teclas 1, 2 y 3). Al llegar a 0, la casilla se vacía. |
 | Orden | Automático: por categoría y luego por nombre. |
+
+> **Pendiente de implementar:** los límites por pila. Por ahora el juego usa una sola pila de 99 y vende el exceso al 50 % del precio de venta. Antes de hacer el cambio, revisa el apéndice A.4.
 
 ### 8.10 Tiendas
 
@@ -623,7 +626,7 @@ Las tiendas desbloquean su catálogo poco a poco al limpiar su sector; no ofrece
 | Parque limpio al | Se desbloquea |
 |---|---|
 | 0 % | Guaytambo fresco, Empanada de viento, Semillas de restauración |
-| 25 % | Jugo de mora, Pan de Ambato, Cápsula básica |
+| 25 % | Bebida divertida, Pan de Ambato, Cápsula básica |
 | 50 % | Guaytambo maduro, Llapingachos, Guantes de trabajo |
 | 75 % | Mascarilla básica, Botas de goma, Escoba de cerdas firmes (+10 % de eficacia), Cápsula reforzada |
 | 100 % | Paquete de 3 Guaytambos con descuento y una tarjeta de conocimiento |
@@ -816,20 +819,20 @@ Cada ficha tiene nombre, rareza, el hábito que origina al mutado, un consejo re
 
 Teclado y mando. Como el juego corre en el navegador, las teclas del menú evitan combinaciones que el navegador usa (por eso el inventario es I, no Tab; se prueba en la semana 1).
 
-| Acción | Teclado | Mando |
+| Acción | Teclado | Mando (Xbox / PlayStation) |
 |---|---|---|
 | Mover | W A S D o flechas | Stick izquierdo |
-| Interactuar o confirmar | E o Enter | A |
-| Ataque | J | X |
-| Especial | K | Y |
-| Esquiva | Espacio | B |
-| Defensa (mantener) | L | Gatillo derecho |
-| Limpiar | H | RB |
-| Cambiar herramienta | Q | LB |
+| Interactuar o confirmar | E o Enter | A / ✕ |
+| Ataque | J | X / □ |
+| Especial | K | Y / △ |
+| Esquiva | Espacio | B / ○ |
+| Defensa (mantener) | L | RT / R2 |
+| Limpiar | H | RB / R1 |
+| Cambiar herramienta | Q | LB / L1 |
 | Consumibles rápidos | 1, 2, 3 | Cruceta |
 | Inventario | I | Cruceta abajo |
-| Mapa | M | Select |
-| Pausa | Esc | Start |
+| Mapa | M | Select / Create |
+| Pausa | Esc | Start / Options |
 
 Las acciones se definen en el Input Map de Godot con nombres en inglés (move_left, attack, dodge, etc.) para que el teclado y el mando funcionen igual. Los botones del mando aparecen solo si se detecta un mando.
 
@@ -1093,7 +1096,7 @@ La demo se publica como juego web exportado de Godot. Elegimos la web porque la 
 | RF4.3 | Mapa del menú con porcentajes y sectores bloqueados. | 1 |
 | RF4.4 | Puntos de control (bancas) y guardado. | 1 |
 | RF5.1 | Cuatro recursos y su obtención. Las Primordiales se ganan pero no se gastan. | 1 |
-| RF5.2 | Inventario de 7 pestañas con pilas, acceso rápido y venta automática del exceso. | 1 |
+| RF5.2 | Inventario de 7 pestañas con pilas limitadas por objeto y acceso rápido. | 1 |
 | RF5.3 | Kiosco y tienda de Jambu con catálogo que se desbloquea con el porcentaje de limpieza. | 1 |
 | RF5.4 | Consumibles con sus efectos y duración. | 1 |
 | RF5.5 | Taller de Restauración y recetas. | 5 |
@@ -1332,14 +1335,13 @@ Todo objeto tiene una razón de existir. Los precios son «compra / venta» en E
 | Guaytambo maduro | +80 de vida. Naranja rosado. | Kiosco (50 %), Jambu, Taller | 50 / 20 |
 | Guaytambo dorado | +200 de vida. Amarillo dorado. | Logro «Sin una mancha» y Taller (especial) | — / 100 |
 | Empanada de viento | +25 de vida y +10 % de velocidad durante 3 minutos. | Kiosco | 30 / 12 |
-| Jugo de mora | +25 de energía. | Kiosco (25 %) | 25 / 10 |
+| Bebida divertida | +25 de energía. | Kiosco (25 %) | 25 / 10 |
 | Llapingachos | +50 de vida y +10 % de defensa durante 5 minutos. | Kiosco (50 %), misión «Puestos a salvo» | 60 / 25 |
 | Pan de Ambato | +20 de vida y +20 de energía. | Kiosco (25 %) | 35 / 14 |
 | Chochos con tostado | +10 % de poder durante 5 minutos. | Jambu (50 %) | 45 / 18 |
 | Esencia purificadora (pequeña / grande) | Recupera vida y energía (pequeña: 40 y 20; grande: 100 y 50). | Jambu, Taller | 40 / 15; 100 / 40 |
 | Antídoto restaurador | Quita todos los estados alterados. | Jambu (25 %), Taller | 45 / 18 |
 | Semillas de restauración | Restauran un elemento del escenario. | Kiosco, Jambu, Taller | 15 / 6 |
-| Spray desinfectante | Elimina esporas en una zona pequeña y las protege 30 s. | Jambu (25 %), Taller | 55 / 22 |
 | Cápsula de contención (básica / reforzada / especial) | Permite purificar un mutado antes de tener clase. Bono: +0 / +15 / +30. Después de elegir clase solo se vende. | Básica: Don Segundo, kiosco, Taller. Reforzada: kiosco (75 %), Taller. Especial: Taller, subjefes | 60 / 20; 150 / 50; Taller |
 | Dulce de experiencia | Da experiencia a un compañero. | Misiones y Taller | — / 30 |
 | Campana de vínculo | Acelera la afinidad de un compañero. | Logros y misiones | — / 40 |
@@ -1356,7 +1358,7 @@ Todo objeto tiene una razón de existir. Los precios son «compra / venta» en E
 | Escoba | Arma básica (poder 6). | Don Segundo, misión 2 |
 | Recogedor | Recoge residuos sueltos. | Don Segundo, misión 2 |
 | Trapeador | Limpia manchas. | Misión 3, Parque Cevallos |
-| Spray desinfectante | Neutraliza esporas. | Tienda de Jambu |
+| Spray desinfectante | Elimina esporas en una zona pequeña y las protege 30 s. | Jambu (25 %), Taller. Compra / venta: 55 / 22 |
 | Escoba de cerdas firmes | +10 % de eficacia. | Kiosco (75 %) |
 
 ### A.3 Equipamiento (2 casillas: prenda y accesorio)
@@ -1371,6 +1373,22 @@ Todo objeto tiene una razón de existir. Los precios son «compra / venta» en E
 | Amuleto protector | Accesorio | +5 % de vida. | Misión «Alas torcidas» |
 | Capa de plumas | Prenda | +10 % de esquiva. | Taller (intermedia) |
 | Coraza de caparazón | Prenda | +20 % de defensa. | Taller (avanzada) |
+
+### A.4 Límites por pila
+
+Valores iniciales; se ajustan con el balance. Ningún máximo puede ser menor que lo que pida una receta.
+
+| Grupo | Objetos | Por pila × pilas | Máximo |
+|---|---|---|---|
+| Consumibles comunes | Guaytambo fresco, Semillas de restauración | 20 × 3 | 60 |
+| Consumibles normales | Guaytambo maduro, Empanada de viento, Bebida divertida, Pan de Ambato, Llapingachos, Chochos con tostado, Esencia purificadora pequeña, Antídoto restaurador, Cápsula básica | 10 × 3 | 30 |
+| Consumibles valiosos | Guaytambo dorado, Esencia purificadora grande, Cápsulas reforzada y especial, Dulce de experiencia, Campana de vínculo, Cristal de mejora, Señuelo de esencias | 5 × 2 | 10 |
+| Materiales comunes | Esporas, Fibras, Esencia orgánica, Semillas alteradas, Plumas, Cera, Chatarra, Vidrio, Pulpa de papel, Tinta, Circuitos, Arcilla | 50 × 3 | 150 |
+| Materiales y recursos raros | Fragmento de caparazón, Cristal de contaminación, Fragmento de Mutación, Esquirla Primordial | 10 × 2 | 20 |
+| Únicos | Armas, herramientas (incluido el Spray desinfectante), equipamiento, planos, Radar de mutaciones, Lupa de anomalías y objetos de misión | 1 | 1 |
+
+- Primero se completa la pila abierta y lo que sobra pasa a otra: con 90 de 99, al recoger 19 quedan 99 y 10.
+- Los paquetes de las tiendas no tienen límite propio: entregan los objetos sueltos.
 
 ## Apéndice B: materiales y botín
 
@@ -1392,6 +1410,13 @@ Hay 14 materiales (13 comunes y el Cristal de contaminación). Todos tienen uso 
 | Arcilla | Coloso de Lodo y barro | Cápsula reforzada y cerámica |
 | Fragmento de caparazón | Cangrejo Colosal | Coraza de caparazón |
 | Cristal de contaminación | Focos de contaminación | Habilidades del Nigromante; cápsulas reforzadas |
+
+Además hay dos recursos especiales, que no cuentan entre los 14 materiales y no se venden:
+
+| Recurso | Procede de | Para qué sirve | Fase |
+|---|---|---|---|
+| Fragmento de Mutación | Subjefes (3 a 5 cada uno) | Recetas avanzadas, mejoras de nivel 3 en adelante y mejora de compañeros | 2 |
+| Esquirla Primordial | Jefe de distrito (1 a 2) y logros del distrito | Mejora al nivel 4, recetas especiales y desbloqueos | Se gana en la 1; se gasta en la 2 |
 
 ## Apéndice C: recetas del Taller de Restauración
 
