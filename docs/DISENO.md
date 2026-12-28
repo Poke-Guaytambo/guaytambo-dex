@@ -611,7 +611,7 @@ El inventario se divide en 7 pestañas: Armas, Herramientas, Equipamiento, Consu
 | Exceso por encima de 99 | Se vende solo al 50 % del valor, en lugar de perderse. |
 | Esquirlas | Máximo de 99.999. |
 | Equipado activo | 1 arma y 1 herramienta. La tecla Q cambia entre las herramientas que se tengan. |
-| Acceso rápido | 3 casillas de consumibles (teclas 1, 2 y 3). |
+| Acceso rápido | 3 casillas de consumibles (teclas 1, 2 y 3). Al llegar a 0, la casilla se vacía. |
 | Orden | Automático: por categoría y luego por nombre. |
 
 ### 8.10 Tiendas
@@ -827,7 +827,7 @@ Teclado y mando. Como el juego corre en el navegador, las teclas del menú evita
 | Limpiar | H | RB |
 | Cambiar herramienta | Q | LB |
 | Consumibles rápidos | 1, 2, 3 | Cruceta |
-| Inventario | I | Start |
+| Inventario | I | Cruceta abajo |
 | Mapa | M | Select |
 | Pausa | Esc | Start |
 

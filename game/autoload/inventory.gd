@@ -39,6 +39,10 @@ func remove(item_id: StringName, amount: int = 1) -> bool:
 	var left := count(item_id) - amount
 	if left == 0:
 		_items.erase(item_id)
+		var slot := quick_slots.find(item_id)
+		if slot != -1:
+			quick_slots[slot] = &""
+			quick_slots_changed.emit()
 	else:
 		_items[item_id] = left
 	inventory_changed.emit(item_id, left)

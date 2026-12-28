@@ -100,6 +100,7 @@ func _test_items() -> void:
 	_check("unknown item in slot", Inventory.set_quick_slot(1, &"unknown"), false)
 	_check("use quick slot", Inventory.use_quick_slot(2), true)
 	_check("use with none left", Inventory.use_quick_slot(2), false)
+	_check("empty stack frees its slot", Inventory.quick_slots[2], &"")
 	Inventory.reset()
 	_check("use empty slot", Inventory.use_quick_slot(0), false)
 	Economy.reset()

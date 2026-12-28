@@ -241,6 +241,26 @@ offset_bottom = 14.0
 theme_override_colors/font_color = Color(0.941176, 0.941176, 0.941176, 1)
 text = "Usar"
 
+[node name="AssignKey" type="Label" parent="Layout/Panel/UseHint"]
+layout_mode = 0
+offset_left = -84.0
+offset_top = 1.0
+offset_right = -65.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.121569, 0.164706, 0.133333, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_key")
+text = "1-3"
+horizontal_alignment = 1
+
+[node name="AssignText" type="Label" parent="Layout/Panel/UseHint"]
+layout_mode = 0
+offset_left = -60.0
+offset_top = 2.0
+offset_right = -8.0
+offset_bottom = 14.0
+theme_override_colors/font_color = Color(0.941176, 0.941176, 0.941176, 1)
+text = "Asignar"
+
 [node name="CloseHint" type="Control" parent="Layout/Panel"]
 layout_mode = 0
 offset_left = 326.0
