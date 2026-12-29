@@ -1,0 +1,35 @@
+{
+  "greeting": [
+    {
+      "speaker": "Doña Rosita",
+      "portrait": "",
+      "text": "¡Buenas, {caserito|caserita}! Pase nomás. ¿Le manda Don Segundo? Entonces coma algo antes de seguir."
+    }
+  ],
+  "return": [
+    {
+      "speaker": "Doña Rosita",
+      "portrait": "",
+      "text": "¡Qué gusto verle otra vez, {mijo|mija}! ¿Qué va a llevar?"
+    }
+  ],
+  "purchase": [
+    {
+      "speaker": "Doña Rosita",
+      "portrait": "",
+      "text": "¡Lleve {caserito|caserita}! Aquí tiene, bien fresquito."
+    },
+    {
+      "speaker": "Doña Rosita",
+      "portrait": "",
+      "text": "Mientras más limpio esté el parque, más cositas le podré ofrecer."
+    }
+  ],
+  "farewell": [
+    {
+      "speaker": "Doña Rosita",
+      "portrait": "",
+      "text": "Vaya con cuidado, {mijito|mijita}. Aquí le espero."
+    }
+  ]
+}

@@ -352,7 +352,7 @@ Al empezar, el jugador elige hombre o mujer y escribe un nombre. No hay más var
 
 | Personaje | Dónde está | Papel | Fase |
 |---|---|---|---|
-| Don Segundo, guardián de la avenida | Inicio de la avenida Cevallos | Es el guía: entrega la escoba y 3 cápsulas básicas, explica la misión general y acompaña el tutorial. Es un cuidador que conoce la avenida desde hace años. | 1 |
+| Don Segundo, guardián de la avenida | Inicio de la avenida Cevallos; después aparece donde empieza cada misión | Es el guía: entrega la escoba y 3 cápsulas básicas, explica la misión general y acompaña el tutorial. Es un cuidador que conoce la avenida desde hace años. | 1 |
 | Doña Rosita | Kiosco del Parque Cevallos | Vendedora de comida y objetos básicos. Su catálogo crece con la limpieza del parque. | 1 |
 | Jambu (nombre provisional) | Centro comercial Teófilo López | Comerciante principal: compra y vende. Es el primo de un personaje de estilo conocido, pero con diseño propio: un jambato humanoide (el jambato es el sapo que da nombre a Ambato). En distritos futuros aparece con otros colores, como la enfermera Joy en Pokémon. | 1 |
 | La bibliotecaria | Biblioteca del centro | Guía de la elección de clase y del Taller de Restauración. | 2 |
@@ -745,6 +745,8 @@ Misión general: «Restaurar el centro de Ambato». Es el arco de los 10 sectore
 | 5. Camino al comercio | Volver a la avenida, llegar a Teófilo López, conocer a Jambu y limpiar 3 focos. Jambu da la pista de que las esporas vienen del Mercado Modelo. | Acceso a la tienda y al Mercado Modelo |
 | 6. Limpiar el Mercado Modelo | Limpiar hordas y focos y vencer al Gran Moho. | Esquirlas Primordiales, Medalla del Mercado Modelo, guía turística |
 
+**Asignación y guía.** La misión 2 empieza al hablar con Don Segundo. Desde ahí, al completar una misión la siguiente se asigna sola y se ve en el panel de misiones. Don Segundo no camina: aparece donde empieza cada misión, antes de salir hacia el destino. Hablar con él da la guía y no es obligatorio para avanzar. Más adelante, si el tiempo alcanza, se pueden añadir puestos de periódicos con noticias opcionales que cambien con la limpieza.
+
 #### Misiones secundarias de la demo
 
 | Misión | Dónde | Qué hay que hacer | Recompensa y razón |
@@ -860,8 +862,9 @@ No hay un tutorial largo. Cada control aparece una sola vez como un mensaje en p
 - Cuadro de diálogo de 448×64 píxeles en la parte inferior de la pantalla, con 4 líneas de 12 píxeles.
 - Máximo de 3 líneas visibles por cuadro y unos 60 caracteres por línea; máximo de 6 cuadros por conversación.
 - Retrato de 48×48 píxeles con 3 expresiones (neutral, contento y preocupado) para los NPC con nombre.
-- Los textos se escriben en una hoja de cálculo y se exportan a JSON por sector, para que el contenido no dependa de quien programa.
-- El cuadro de diálogo se instancia desde `res://scenes/ui/dialog_box.tscn` y usa una capa de interfaz fija (`CanvasLayer`). El método `start_dialog(dialog_path, player)` inicia la conversación, bloquea al jugador si se proporciona y emite la señal `dialog_finished` al finalizar.
+- Los textos están en JSON, un archivo por personaje en `game/resources/dialogs/`, con conversaciones con nombre. Así el contenido no depende de quien programa.
+- Las formas según el personaje elegido se escriben `{masculino|femenino}`.
+- El cuadro de diálogo se instancia desde `res://scenes/ui/dialog_box.tscn` y usa una capa de interfaz fija (`CanvasLayer`). El método `start_dialog(dialog_path, player, conversation)` inicia la conversación, bloquea al jugador si se proporciona y emite la señal `dialog_finished` al finalizar.
 - Para exportar el juego hay que incluir `*.json` en el filtro de archivos que no son recursos de Godot.
 
 Ejemplo (Don Segundo, primera conversación): «Eh, tú, jovencito. ¿Estabas en el desfile? Qué bueno, porque aquí ya no hay nadie. Mira cómo se puso la avenida. Esto no es por casualidad: la ciudad lleva años acumulando descuidos. Toma esta escoba; la vas a necesitar.»

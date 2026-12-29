@@ -1,0 +1,106 @@
+{
+  "introduction": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "¡Oye, {muchacho|muchacha}! ¿Estás bien? ¿Vienes del desfile? Todos salieron corriendo."
+    },
+    {
+      "speaker": "Jugador",
+      "portrait": "",
+      "text": "¡Sí! Estaba viendo las comparsas y, de pronto, la basura empezó a moverse."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Soy Don Segundo. Vivo por aquí y he visto esta avenida cambiar durante años."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Cada año, después de la fiesta, queda más basura. Y nos acostumbramos a dejarla ahí."
+    },
+    {
+      "speaker": "Jugador",
+      "portrait": "",
+      "text": "¿Y por eso está cobrando vida?"
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Así es, {mijo|mija}. No es culpa de una sola persona. Por eso mismo, entre todos se puede arreglar."
+    }
+  ],
+  "broom": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "¿Me ayudas, {jovencito|jovencita}? Solo con las manos no vas a poder. Toma esta escoba: sirve para defenderte."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Y el recogedor, para levantar lo que quede."
+    },
+    {
+      "speaker": "Jugador",
+      "portrait": "",
+      "text": "¿Y si esas cosas vuelven a moverse?"
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Lleva estas 3 cápsulas, {mijo|mija}. Si un mutado está débil, con una puedes purificarlo."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "No basta con vencerlos: hay que limpiar. Empecemos aquí mismo. ¡Ahí vienen!"
+    }
+  ],
+  "reminder_quest_2": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Aún quedan mutados. Usa la escoba y no olvides limpiar después."
+    }
+  ],
+  "reminder_quest_3": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "La avenida ya respira. Ahora ve al Parque Cevallos y limpia los focos que encuentres."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Allí está Doña Rosita. Dile que vas de mi parte."
+    }
+  ],
+  "reminder_quest_4": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Me contaron que un palomón gris anda alborotado. Ve con calma y esquiva a tiempo."
+    }
+  ],
+  "reminder_quest_5": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Vuelve por la avenida hasta el centro comercial Teófilo López y limpia 3 focos."
+    },
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Busca a Jambu. Sabe más de lo que parece."
+    }
+  ],
+  "reminder_quest_6": [
+    {
+      "speaker": "Don Segundo",
+      "portrait": "",
+      "text": "Lo que dijo Jambu tiene sentido. Ve al Mercado Modelo, pero revisa tu mochila antes."
+    }
+  ]
+}
