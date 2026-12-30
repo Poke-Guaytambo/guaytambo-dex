@@ -26,11 +26,12 @@ func _ready() -> void:
 
 
 ## Opens a conversation and blocks the movement of the optional player until it ends.
+## `conversation` picks one entry in files that group several by name.
 ## Returns false if one is already open or the data is invalid.
-func start_dialog(dialog_path: String, player: Player = null) -> bool:
+func start_dialog(dialog_path: String, player: Player = null, conversation: String = "") -> bool:
 	if is_open():
 		return false
-	var pages := _load_dialog(dialog_path)
+	var pages := _load_dialog(dialog_path, conversation)
 	if pages.is_empty():
 		return false
 	_pages = pages
@@ -106,7 +107,7 @@ func _reset_dialog() -> void:
 
 
 ## JSON files must be included in the non-resource filters when exporting the game.
-func _load_dialog(dialog_path: String) -> Array[Dictionary]:
+func _load_dialog(dialog_path: String, conversation: String) -> Array[Dictionary]:
 	var file := FileAccess.open(dialog_path, FileAccess.READ)
 	if file == null:
 		push_warning("Could not open dialog: %s" % dialog_path)
@@ -116,10 +117,13 @@ func _load_dialog(dialog_path: String) -> Array[Dictionary]:
 		push_warning("Invalid dialog JSON (%s, line %d): %s" % [
 			dialog_path, json.get_error_line(), json.get_error_message()])
 		return []
-	if not json.data is Array:
+	var data: Variant = json.data
+	if data is Dictionary:
+		data = data.get(conversation)
+	if not data is Array:
 		push_warning("Dialog must contain an array of pages: %s" % dialog_path)
 		return []
-	var entries: Array = json.data
+	var entries: Array = data
 	if entries.is_empty() or entries.size() > MAX_PAGES:
 		push_warning("Dialog must contain between 1 and %d pages: %s" % [MAX_PAGES, dialog_path])
 		return []
@@ -137,7 +141,7 @@ func _load_dialog(dialog_path: String) -> Array[Dictionary]:
 			push_warning("Dialog page %d requires speaker, portrait and text strings: %s" % [
 				index + 1, dialog_path])
 			return []
-		var wrapped_text := _wrap_text(text)
+		var wrapped_text := _wrap_text(_apply_gender(text))
 		if wrapped_text.is_empty() or wrapped_text.get_slice_count("\n") > MAX_LINES:
 			push_warning("Dialog page %d must fit in %d lines: %s" % [index + 1, MAX_LINES, dialog_path])
 			return []
@@ -147,6 +151,13 @@ func _load_dialog(dialog_path: String) -> Array[Dictionary]:
 			"text": wrapped_text,
 		})
 	return pages
+
+
+## Replaces each {male form|female form} with the one of the chosen character.
+func _apply_gender(text: String) -> String:
+	var forms := RegEx.create_from_string("\\{([^{}|]*)\\|([^{}|]*)\\}")
+	var group := "$2" if GameState.player_gender == GameState.GENDER_FEMALE else "$1"
+	return forms.sub(text, group, true)
 
 
 ## Wraps at word boundaries, preserving explicit line breaks from the JSON.

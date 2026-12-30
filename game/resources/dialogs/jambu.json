@@ -1,0 +1,42 @@
+{
+  "greeting": [
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "¡Croac! Digo... ¡Al fin {un cliente|una clienta}! Soy Jambu. Compro y vendo de todo un poco."
+    }
+  ],
+  "return": [
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "¡Croac! ¿De vuelta, {amigo|amiga}? ¿Vas a comprar o a vender?"
+    }
+  ],
+  "buy": [
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "¿Qué vas a llevar, {amigo|amiga}? Mientras más limpio esté este lugar, más cositas voy a tener."
+    }
+  ],
+  "sell": [
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "¿Materiales? ¡Claro! Te doy esquirlas por ellos. Todo sirve si se aprovecha."
+    }
+  ],
+  "spore_hint": [
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "Antes de irte: ¿viste esas esporas? No nacieron aquí."
+    },
+    {
+      "speaker": "Jambu",
+      "portrait": "",
+      "text": "El viento las trae desde el Mercado Modelo. Allá se acumuló mucho descuido."
+    }
+  ]
+}
