@@ -74,6 +74,7 @@ func take_hit(damage: float, push: Vector2) -> void:
 	health = maxf(health - damage, 0.0)
 	if health == 0.0:
 		set_physics_process(false)
+		PlayerStats.add_xp(data.xp)
 		defeated.emit(data, global_position)
 		queue_free()
 		return

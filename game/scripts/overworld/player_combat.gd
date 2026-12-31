@@ -9,6 +9,8 @@ extends Node2D
 enum State { FREE, ATTACK, DODGE, DEFEND, HURT }
 
 const HITTABLE_MASK := 1 << 2
+## shortcut: the broom is the only weapon, read it from the equipped one once it can change.
+const BROOM_POWER := 6
 const COMBO_MULTIPLIERS: Array[float] = [1.0, 1.0, 1.4]
 const SWING_TIME := 0.18 # Not in the design: how long each hit locks the player.
 const HIT_TIME := 0.1
@@ -27,10 +29,6 @@ const KNOCKBACK := 12.0
 const KNOCKBACK_TIME := 0.15
 const HURT_INVULNERABILITY := 0.6
 const EPSILON := 0.001
-
-## Weapon power (broom, 6) + level 1 power (10).
-## shortcut: fixed value, read it from the player stats once issue #42 adds them.
-@export var base_damage := 16.0
 
 var state := State.FREE
 
@@ -175,7 +173,7 @@ func _strike() -> void:
 		var target: Object = hit.collider
 		if target.has_method(&"take_hit") and not _already_hit.has(target):
 			_already_hit.append(target)
-			target.take_hit(base_damage * COMBO_MULTIPLIERS[_step], push)
+			target.take_hit((BROOM_POWER + PlayerStats.power()) * COMBO_MULTIPLIERS[_step], push)
 
 
 ## shortcut: placeholder feedback, remove when the final animations exist.

@@ -24,6 +24,7 @@ Inventory="*res://autoload/inventory.gd"
 Economy="*res://autoload/economy.gd"
 Restoration="*res://autoload/restoration.gd"
 SaveManager="*res://autoload/save_manager.gd"
+PlayerStats="*res://autoload/player_stats.gd"
 
 [display]
 
