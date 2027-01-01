@@ -20,3 +20,5 @@ Registra cada uno aquí en el mismo PR que lo agrega.
 | `icons/icon_llapingachos.png` | Equipo Poke-Guaytambo | Propio | — | Ícono de inventario: llapingachos (16 × 16 px) |
 | `icons/icon_ambato_bread.png` | Equipo Poke-Guaytambo | Propio | — | Ícono de inventario: pan de Ambato (16 × 16 px) |
 | `icons/icon_capsule_basic.png` | Equipo Poke-Guaytambo | Propio | — | Ícono de inventario: cápsula básica (16 × 16 px) |
+| `characters/npc_don_segundo.png` | Equipo Poke-Guaytambo | Propio | — | Sprite de Don Segundo en el overworld (96 × 128 px) |
+| `characters/portrait_don_segundo.png` | Equipo Poke-Guaytambo | Propio | — | Retratos de Don Segundo: neutral, contento, preocupado y duda (192 × 48 px) |

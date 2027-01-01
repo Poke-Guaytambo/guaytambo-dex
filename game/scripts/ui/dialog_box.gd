@@ -8,6 +8,8 @@ const MAX_PAGES := 6
 const MAX_LINES := 3
 const MAX_CHARACTERS_PER_LINE := 60
 const CHARACTERS_PER_SECOND := 36.0
+## Order of the cells in an NPC portrait sheet; a sheet may stop before the last one.
+const EXPRESSIONS: Array[String] = ["neutral", "contento", "preocupado", "duda"]
 
 var _pages: Array[Dictionary] = []
 var _page_index: int = 0
@@ -147,7 +149,7 @@ func _load_dialog(dialog_path: String, conversation: String) -> Array[Dictionary
 			return []
 		pages.append({
 			"speaker": speaker,
-			"portrait": _load_portrait(portrait_path),
+			"portrait": _load_portrait(portrait_path, str(entry.get("expression", "neutral"))),
 			"text": wrapped_text,
 		})
 	return pages
@@ -176,7 +178,7 @@ func _wrap_text(text: String) -> String:
 	return "\n".join(lines)
 
 
-func _load_portrait(portrait_path: String) -> Texture2D:
+func _load_portrait(portrait_path: String, expression: String) -> Texture2D:
 	if portrait_path.is_empty():
 		return _placeholder_portrait
 	var texture: Texture2D
@@ -185,10 +187,14 @@ func _load_portrait(portrait_path: String) -> Texture2D:
 	if texture == null:
 		push_warning("Dialog portrait unavailable: %s" % portrait_path)
 		return _placeholder_portrait
-	# NPC portrait sheets contain three 48 x 48 expressions, starting with neutral.
-	if texture.get_size() == Vector2(144, 48):
-		var neutral_portrait := AtlasTexture.new()
-		neutral_portrait.atlas = texture
-		neutral_portrait.region = Rect2(0, 0, 48, 48)
-		return neutral_portrait
-	return texture
+	# NPC portrait sheets are a row of 48 x 48 expressions, starting with neutral.
+	if texture.get_height() != 48 or texture.get_width() <= 48:
+		return texture
+	var index := EXPRESSIONS.find(expression)
+	if index < 0 or (index + 1) * 48 > texture.get_width():
+		push_warning("Dialog expression unavailable: %s in %s" % [expression, portrait_path])
+		index = 0
+	var cell := AtlasTexture.new()
+	cell.atlas = texture
+	cell.region = Rect2(index * 48, 0, 48, 48)
+	return cell

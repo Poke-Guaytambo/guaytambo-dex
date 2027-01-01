@@ -27,6 +27,16 @@ func _ready() -> void:
 				_box._reset_dialog()
 				count += 1
 
+	# Each expression picks its own 48 x 48 cell of the portrait sheet.
+	_box.start_dialog(PATHS[0], null, "reminder_quest_2")
+	var portrait := _box._pages[0]["portrait"] as AtlasTexture
+	_check(portrait != null and portrait.region.position.x == 144.0, "quest 2 reminder must show doubt")
+	_box._reset_dialog()
+	_box.start_dialog(PATHS[0], null, "broom")
+	portrait = _box._pages[0]["portrait"] as AtlasTexture
+	_check(portrait != null and portrait.region.position.x == 0.0, "no expression must mean neutral")
+	_box._reset_dialog()
+
 	var expected := {GameState.GENDER_MALE: "mijo", GameState.GENDER_FEMALE: "mija"}
 	for gender: StringName in expected:
 		GameState.player_gender = gender

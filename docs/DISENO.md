@@ -861,7 +861,7 @@ No hay un tutorial largo. Cada control aparece una sola vez como un mensaje en p
 
 - Cuadro de diálogo de 448×64 píxeles en la parte inferior de la pantalla, con 4 líneas de 12 píxeles.
 - Máximo de 3 líneas visibles por cuadro y unos 60 caracteres por línea; máximo de 6 cuadros por conversación.
-- Retrato de 48×48 píxeles con 3 expresiones (neutral, contento y preocupado) para los NPC con nombre.
+- Retrato de 48×48 píxeles con 3 expresiones (neutral, contento y preocupado) para los NPC con nombre. Don Segundo suma una cuarta, de duda.
 - Los textos están en JSON, un archivo por personaje en `game/resources/dialogs/`, con conversaciones con nombre. Así el contenido no depende de quien programa.
 - Las formas según el personaje elegido se escriben `{masculino|femenino}`.
 - El cuadro de diálogo se instancia desde `res://scenes/ui/dialog_box.tscn` y usa una capa de interfaz fija (`CanvasLayer`). El método `start_dialog(dialog_path, player, conversation)` inicia la conversación, bloquea al jugador si se proporciona y emite la señal `dialog_finished` al finalizar.
